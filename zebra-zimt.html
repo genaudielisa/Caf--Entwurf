@@ -1,0 +1,734 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta charset="utf-8">
+<title>Zebra & Zimt</title>
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Gochi+Hand&family=Instrument+Sans:wght@400;600&display=swap">
+<style>
+:root{color-scheme:light;--paper:#ff9ab8;--red:#c40028;--wine:#5a0216;--ink:#2a0410;--pink:#d3134f;--cream:#fff1dc}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:16px}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.55 "Instrument Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2{font:400 clamp(44px,8vw,96px)/1.02 Anton,Impact,sans-serif;text-transform:uppercase;margin:0;color:var(--red);text-wrap:balance}
+h3,.hand{font:400 26px/1.2 "Gochi Hand","Comic Sans MS",cursive;margin:0}
+p{margin:0;max-width:60ch}a{color:inherit}
+.band{padding:clamp(48px,7vw,96px) max(5vw,18px)}.in{max-width:1240px;margin:auto}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style></head><body>
+
+<header id="start"><div class="stage"><nav aria-label="Hauptmenü"><b>Zebra & Zimt</b><a href="#karte">Karte</a><a href="#bar">Bar</a><a href="#zeiten">Zeiten</a><a href="#ort">Ort</a></nav>
+<div class="ti"><h1>Tagsüber Bowl, abends Bar</h1><div aria-hidden="true">Nuss&shy;mus</div><div aria-hidden="true">Açaí</div><div aria-hidden="true">Swoosh</div><div aria-hidden="true">Drauf</div><div aria-hidden="true">Fertig</div></div>
+<div id="pic"><svg id="bowl" viewBox="0 0 600 600" role="img" aria-label="Pinke Bowl von oben, mit den gewählten Toppings">
+<ellipse cx="322" cy="326" rx="268" ry="264" fill="#1c1717" opacity=".22"/>
+<circle cx="300" cy="300" r="272" fill="#fbfaf7"/><circle cx="300" cy="300" r="272" fill="none" stroke="#bdb8b2" stroke-width="4"/>
+<circle cx="300" cy="300" r="250" fill="#d9a35c"/>
+<path d="M300 62c70-6 128 24 172 70 46 48 70 108 64 176-6 72-40 132-96 176-52 40-116 58-180 48-70-10-126-48-162-104-34-54-44-118-28-182C88 180 126 130 182 96c36-22 76-32 118-34z" fill="#d3134f"/>
+<path d="M150 210c50-70 130-100 210-80M180 420c60 60 160 70 240 10M250 250c40-30 100-30 130 10s10 90-40 100" fill="none" stroke="#ef4577" stroke-width="13" stroke-linecap="round" opacity=".65"/>
+</svg></div>
+<div class="co"><div><p>Bowls, Shakes und Kuchen ohne Zuckerzusatz am Tag, Cocktails am Abend.</p><a class="auf" id="now" href="#zeiten"></a><p>Scroll, dann bauen wir dir eine Bowl.</p></div><div><p>Zuerst kommt Nussmus rundherum an den Becherrand.</p></div><div><p>Vier Kugeln Açaí, frisch portioniert wie Gelato.</p></div><div><p>Einmal glatt streichen, bis die Spirale sitzt.</p></div><div><p>Banane, Erdbeeren, Schoko und ein Berg Kokoschips.</p></div>
+<div><h3 id="cl">Was kommt bei dir drauf?</h3><div id="chips" role="group" aria-labelledby="cl"></div><div class="sum" id="sum" aria-live="polite"></div><small>Name, Preise, Zeiten und Adresse sind Beispiele.</small></div></div>
+</div></header>
+
+
+<style>#zeiten{background:#ff86aa}#zeiten h2{color:#8f0024}.sheet table{color:#a3001f}
+.zeb{display:block;width:100%;height:clamp(70px,9vw,120px);background:var(--cream)}</style>
+<svg class="zeb" viewBox="0 0 1600 120" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg>
+
+<style>
+#karte{background:var(--red);color:#fff}#karte h2{color:#fff}
+.menu{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:36px 48px;margin-top:40px}
+.menu h3{font-size:36px;margin-bottom:8px}
+.menu dl{margin:0}.menu div div{padding:13px 0;border-top:2px solid #ffffff55;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 14px}
+dt{font-weight:600;font-size:18px}dt a{display:block;padding:10px 0;margin:-10px 0;text-decoration-thickness:2px;text-underline-offset:5px}.menu dd{margin:0}.menu dd.pr{font:400 21px/1.3 Anton,Impact,sans-serif}.menu dd.tx{grid-column:1/-1;font-size:16px}
+@media(max-width:800px){.menu{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="karte"><div class="in"><h2>Süß ohne Zuckerzusatz</h2>
+<div class="menu" id="menu"></div>
+<p style="margin-top:28px">Allergien oder Unverträglichkeiten? Frag uns vor dem Bestellen, wir sagen dir, was drin ist.</p>
+</div></section>
+
+<style>
+#bar{background:linear-gradient(#1b0204,var(--wine) 70%);color:var(--cream);padding-bottom:0}
+#bar h2{color:#ff3b3f}#bar p{margin-top:16px;font-size:18px}
+.shelf{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:32px;text-align:center}
+.shelf svg{display:block;width:100%;height:clamp(190px,32vw,370px)}
+.shelf figure{margin:0;display:flex;flex-direction:column}.shelf svg{flex:none;background:linear-gradient(transparent 60%,#ffb45a4d)}
+.shelf figcaption{background:#160203;border-top:6px solid #ffd9a0;padding:20px 8px 48px;flex:1}
+.shelf figcaption span{display:block;font-size:16px;max-width:26ch;margin:4px auto}
+.shelf b{font:400 21px/1.3 Anton,Impact,sans-serif}
+#bar .full{margin-inline:calc(-1*max(5vw,18px))}
+@media(max-width:600px){.shelf h3{font-size:22px}.shelf figcaption span{font-size:14px;line-height:1.35}}
+</style>
+<style>
+.drink{display:block;width:100%;border:0;padding:0;background:none;cursor:pointer;color:inherit}
+.drink:focus-visible{outline-color:#fff;outline-offset:-6px}
+.fill{animation:fill 2.7s cubic-bezier(.3,.1,.4,1) .5s both}@keyframes fill{from{transform:translateY(var(--h))}}
+.wave{animation:drift 2.6s linear infinite}@keyframes drift{to{transform:translateX(-120px)}}
+.stream{opacity:0;transform-origin:50% 0;animation:pour 3.2s linear .1s both}@keyframes pour{0%{opacity:1;transform:scaleY(0)}13%,82%{opacity:1;transform:none}92%,100%{opacity:0;transform:none}}
+.bob{animation:bob 2.8s ease-in-out infinite alternate}@keyframes bob{from{transform:translateY(-4px) rotate(-3deg)}to{transform:translateY(5px) rotate(4deg)}}.bob,.sway{transform-box:fill-box;transform-origin:center}
+.gar{animation:drop .7s cubic-bezier(.3,1.5,.6,1) 3.1s both}@keyframes drop{from{opacity:0;transform:translateY(-90px)}}
+.sway{transform-origin:20% 100%;animation:sway 3.4s ease-in-out infinite alternate}@keyframes sway{from{transform:rotate(-2deg)}to{transform:rotate(3deg)}}
+.bub{animation:rise 2.6s linear infinite both}@keyframes rise{from{opacity:0;transform:none}25%{opacity:.8}to{opacity:0;transform:translateY(-120px)}}
+.drink:not(.on) *{animation-play-state:paused}
+#matcha{background:radial-gradient(circle at 50% 45%,#ffd766,#ffb722 60%,#ffa310);color:var(--ink)}#matcha h2{color:#96001a}#matcha p{margin-top:16px;font-size:18px}
+#matcha .mt{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}#matcha figure{margin:0;text-align:center}#matcha h3{font-size:32px}#matcha svg{width:100%;height:420px}
+.m3d{display:block;width:100%;border:0;padding:0;background:none;cursor:grab;touch-action:pan-y;-webkit-tap-highlight-color:transparent}.m3d canvas{display:block;width:100%;height:clamp(430px,42vw,540px)}#mc,#ml{min-height:430px}
+#bar{background:radial-gradient(ellipse at 50% 60%,#a30a2c,#5a0216 55%,#2b0009)}.shelf .m3d canvas{height:clamp(330px,38vw,470px)}.shelf .g{min-height:330px;display:flex;align-items:flex-end}.shelf .g>*{flex:1}.shelf .g:has(.m3d){background:linear-gradient(transparent 60%,#ffb45a55)}
+.swipe{display:none;font-size:15px}
+@media(max-width:820px){.swipe{display:block}.m3d{touch-action:pan-x pan-y}#matcha .mt,.shelf{display:flex!important;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin-inline:calc(-1*max(5vw,18px));gap:0!important}#matcha .mt>*,.shelf>*{flex:0 0 78%;scroll-snap-align:center}.shelf{text-align:center}.shelf h3{font-size:28px!important}.shelf figcaption span{font-size:16px!important}.shelf>*{flex-basis:64%}#matcha .m3d canvas{height:470px}.shelf .m3d canvas{height:410px}}
+</style>
+<style>
+#leo{background:radial-gradient(circle at 70% 50%,#ffc0d2,#ff86aa 55%,#ff6697)}#leo h2{color:#8f0024}#leo p{margin-top:16px;font-size:18px}
+#leo .in{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1fr);gap:20px 48px;align-items:center}#lc{min-height:400px}#leo .m3d canvas{height:clamp(400px,48vw,600px)}
+@media(max-width:820px){#leo .in{grid-template-columns:minmax(0,1fr)}#leo .m3d{touch-action:pan-y}#lc{margin-inline:-18px}#leo{padding-bottom:24px}}
+</style>
+<section class="band" id="leo"><div class="pin"><h2>Leo</h2><div id="lc"></div><p>Espresso, Milchschaum und Kakaoflecken. Scroll weiter, dann wird er fertig.</p></div></section>
+<section class="band car" id="matcha" data-c="#ffb722,#8fce4a"><svg class="drip" viewBox="0 0 440 74" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0h440v26c-14 0-15 26-32 26s-14-30-34-30-16 48-36 48-18-46-40-46-20 20-38 20-18-26-40-26-18 40-38 40-20-36-42-36-18 22-36 22-16-28-34-28-14 10-30 10z" fill="#ee7f1d"/></svg><div class="in"><h2>Matcha für Skeptiker</h2><p>Einmal mit Eis und Kokoswasser, einmal auf kalter Milch. Tipp ein Glas an, dann wird frisch gemacht.</p><div class="mt row"><figure><span class="big" aria-hidden="true">Cloud</span><div id="mc"></div><figcaption><h3>Cloud</h3>Eis, Kokoswasser, Matcha-Creme</figcaption></figure><figure><span class="big" aria-hidden="true">Latte</span><div id="ml"></div><figcaption><h3>Latte</h3>Grün auf kalte Milch</figcaption></figure></div><div class="ar"><button type="button" aria-label="Voriges Glas">‹</button><button type="button" aria-label="Nächstes Glas">›</button></div></div></section>
+<section class="band car" id="bar" data-c="#8f3208,#8c0020,#4a1056"><div class="in"><h2>Licht runter, Karten raus</h2>
+<p>Donnerstag bis Samstag wird aus dem Café eine Bar. Spiele liegen im Regal, die Zebrasessel gehen zuerst weg.</p><p>Tipp ein Glas an zum Nachschenken.</p></div>
+<div class="shelf full row" id="shelf"></div><div class="ar"><button type="button" aria-label="Voriges Glas">‹</button><button type="button" aria-label="Nächstes Glas">›</button></div></section>
+
+<style>
+.when{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1fr);gap:40px 64px;align-items:center}
+.sheet{position:relative;padding:clamp(56px,8vw,84px) clamp(40px,7vw,76px)}
+.sheet>svg{position:absolute;inset:0;width:100%;height:100%}
+.sheet table{position:relative;width:100%;border-collapse:collapse;color:var(--red);font:400 clamp(20px,2.4vw,27px)/1.2 "Gochi Hand",cursive}
+.sheet th{font-weight:400;text-align:left;vertical-align:top;padding:7px 10px 7px 0}.sheet td{padding:7px 0;text-align:right}
+.sheet tr.now{text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:5px}
+#open{margin-top:20px;font-size:32px}
+@media(max-width:800px){.when{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="zeiten"><div class="in when"><div><h2>Wann wir da sind</h2><p class="hand" id="open"></p></div>
+<div class="sheet"><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M8 5C22 1 34 7 50 4s30-2 42 2c6 8-1 18 2 30s4 22 0 32 3 20-3 27c-14 4-28-2-42 1S20 99 8 95c-5-8 2-18-1-29S4 44 7 33 2 13 8 5z" fill="#fff1dc" stroke="#c40028" stroke-width="5" vector-effect="non-scaling-stroke"/></svg><table><tbody id="hrs"></tbody></table></div>
+</div></section>
+
+<style>
+#ort{background:var(--cream);padding-bottom:40px}
+.go{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:40px 64px;align-items:center}
+.note{background:#fff;color:var(--red);font:400 clamp(38px,6vw,60px)/1.15 "Gochi Hand",cursive;padding:44px 28px;text-align:center;transform:rotate(-4deg);box-shadow:0 14px 26px #1c171733;max-width:400px;width:88%;margin:auto}
+.go p{margin-top:16px;font-size:19px}
+footer{display:flex;flex-wrap:wrap;gap:6px 28px;margin-top:64px;padding-top:18px;border-top:2px solid var(--red);font-size:15px}
+footer span:first-child{margin-right:auto}
+@media(max-width:800px){.go{grid-template-columns:minmax(0,1fr)}}
+</style>
+<svg class="zeb" viewBox="0 0 1600 120" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg>
+<section class="band" id="ort"><div class="in"><div class="go"><div><h2>Komm vorbei</h2>
+<p><b>Zebra & Zimt</b><br>Beispielgasse 3<br>Musterstadt</p>
+<p>Reservieren musst du nicht. Ab sechs Leuten schreib uns kurz: hallo@zebra-zimt.example</p></div>
+<div class="note">Sehen wir uns im Zebra?</div></div>
+<footer><span>Zebra & Zimt, Café und Bar</span><span>Impressum</span><span>Datenschutz</span></footer></div></section>
+
+<style>
+#start{--c:#ff94b5;position:relative;height:600svh;background:var(--c);transition:background .7s}
+.stage{position:sticky;top:0;height:100svh;overflow:hidden;padding:12px max(5vw,18px) 0}
+nav{position:relative;z-index:5;display:flex;align-items:center;gap:0 clamp(12px,2.4vw,30px);max-width:1240px;margin:auto}
+nav b{font:400 28px/1 "Gochi Hand",cursive;color:#8f0024;margin-right:auto;white-space:nowrap}
+nav a{display:inline-flex;align-items:center;min-height:44px;font-weight:600;text-decoration:none}nav a:hover{text-decoration:underline}
+.ti,.co{position:absolute;inset:0;pointer-events:none}
+.ti>*{position:absolute;left:0;right:0;top:calc(12px + 9svh);margin:0;padding:0 14px;text-align:center;font:400 clamp(64px,min(21vw,24svh),250px)/.95 Anton,Impact,sans-serif;text-transform:uppercase;color:#8f0024;opacity:0;transform:translateY(38%) scale(.94);transition:opacity .4s,transform .65s cubic-bezier(.2,.9,.2,1)}
+.ti>h1{font-size:clamp(50px,min(16vw,13.5svh),170px)}
+.ti>.on{opacity:1;transform:none}.ti>.past{transform:translateY(-38%) scale(1.05)}
+#pic{position:absolute;inset:0;transition:transform .7s cubic-bezier(.2,.9,.2,1);z-index:2}
+#bowl{margin-top:22svh;max-height:60svh}#bowl3{height:100%;max-width:none!important;aspect-ratio:auto!important}#bowl3,#bowl{display:block;width:100%;cursor:grab;touch-action:pan-y}
+#bowl g{transition:opacity .25s}#bowl>g.off{opacity:0}
+.co{z-index:3}.co>*{position:absolute;left:max(5vw,18px);right:max(5vw,18px);bottom:max(26px,env(safe-area-inset-bottom));margin:auto;max-width:560px;text-align:center;opacity:0;visibility:hidden;transform:translateY(18px);transition:opacity .35s,transform .5s,visibility .35s}
+.co>.on{opacity:1;visibility:visible;transform:none;pointer-events:auto}.co p{font-size:19px;margin:auto;color:var(--ink);text-wrap:balance}
+.fin #pic{transform:translateY(-6.5%) scale(.84)}
+#chips{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:12px 0}
+#chips button{min-height:44px;padding:4px 15px;border:2px solid var(--red);border-radius:26px 20px 28px 18px;background:#ffffff66;color:#a3001f;font:400 21px/1 "Gochi Hand",cursive;cursor:pointer;transition:transform .15s}
+#chips button:active{transform:scale(.93)}#chips button[aria-pressed=true]{background:var(--red);color:#fff}
+.sum{font:400 28px/1.1 Anton,Impact,sans-serif}small{display:block;font-size:14px;margin-top:4px}
+.auf{display:inline-flex;align-items:center;gap:10px;min-height:44px;font-weight:600;text-underline-offset:4px}.auf::before{content:"";flex:none;width:13px;height:13px;border-radius:50%;border:3px solid #8f0024}.auf.is::before{background:#1f8a3b;border-color:#1f8a3b}
+.still{height:auto!important}.still .stage{position:relative;height:auto;min-height:100svh;padding-bottom:300px}
+@media(max-width:480px){nav a{font-size:14px}nav b{font-size:23px}}
+/* Leo beim Scrollen */
+#leo{height:320svh;padding:0!important;background:radial-gradient(circle at 50% 55%,#ffd9a8,#f7a13c 60%,#ee7f1d)!important}
+#leo .pin{position:sticky;top:0;height:100svh;overflow:hidden}
+#leo h2{position:absolute;left:0;right:0;top:calc(12px + 3svh);text-align:center;font-size:clamp(100px,min(36vw,34svh),400px);line-height:.95;color:#8f0024}
+#lc{position:absolute;left:50%;bottom:15svh;width:min(112vw,66svh,820px);transform:translateX(-50%);margin:0!important;min-height:0!important}
+#leo .m3d canvas{height:auto!important;aspect-ratio:1/1}
+#leo p{position:absolute;left:18px;right:18px;bottom:max(26px,env(safe-area-inset-bottom));margin:auto!important;max-width:520px;text-align:center;font-size:19px!important;text-wrap:balance}
+.still #lc{bottom:15svh}#leo.still .pin{position:relative}
+/* Karussell: das Glas in der Mitte leuchtet, die Farbe wechselt */
+.car{position:relative;overflow:hidden;transition:background-color .7s;background-image:radial-gradient(circle at 50% 62%,#ffffff55,transparent 58%)!important}
+#bar.car{background-image:radial-gradient(circle at 50% 58%,#ff9a5a4d,transparent 60%)!important}
+.car .row{display:flex!important;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;gap:0!important;margin:0 calc(-1*max(5vw,18px))!important;padding-inline:calc(50% - min(37vw,210px))}
+.car .row::-webkit-scrollbar{display:none}
+.car .row>figure{flex:0 0 min(74vw,420px)!important;scroll-snap-align:center;position:relative;padding-top:min(20vw,96px);text-align:center;transition:transform .5s cubic-bezier(.2,.9,.2,1),opacity .5s;transform:scale(.72);opacity:.45;margin:0}
+.car .row>figure.on{transform:none;opacity:1}
+.car .g,.car #mc,.car #ml{background:none!important;min-height:0!important;position:relative;z-index:1}
+.car .m3d canvas,.car .drink svg,.car #mc,.car #ml{height:min(56svh,520px)!important}
+.big{position:absolute;left:50%;top:0;transform:translateX(-50%) translateY(20px);white-space:nowrap;font:400 clamp(110px,min(34vw,30svh),330px)/1 Anton,Impact,sans-serif;text-transform:uppercase;opacity:0;transition:opacity .4s,transform .6s;z-index:0;pointer-events:none}
+.on .big{opacity:1;transform:translateX(-50%)}
+#matcha .big{color:#96001a}#bar .big{color:#ff4a4a}
+.car figcaption{background:none!important;border:0!important;box-shadow:none!important;padding:6px 8px 0!important;height:auto!important}.car h3{font-size:34px!important}.car figcaption span{display:block;font-size:17px!important;max-width:30ch!important;margin:2px auto!important}
+.ar{display:flex;justify-content:center;gap:14px;margin-top:18px;position:relative;z-index:2}.ar button{width:54px;height:54px;border-radius:50%;border:2px solid currentColor;background:none;color:inherit;font-size:24px;line-height:1;cursor:pointer}.ar button:disabled{opacity:.3}
+#bar.car{padding-bottom:clamp(48px,7vw,96px)!important}
+.drip{display:block;position:absolute;left:0;top:-1px;width:100%;height:74px;z-index:2;pointer-events:none}.car>.in{position:relative;z-index:3}.car{padding-top:120px!important}#matcha .drip{height:74px}#bar{padding-top:72px!important}
+</style>
+<script>{
+const $=i=>document.getElementById(i),eur=n=>n.toFixed(2).replace('.',',')+' €';
+let s=11;const R=(a=0,b=1)=>{s=(s*16807)%2147483647;return a+(b-a)*s/2147483647};
+const many=(n,f)=>Array.from({length:n},(_,i)=>f(i)).join('');
+const blob=(cx,cy,rx,ry,n,f)=>many(n,()=>{const a=R(0,6.28),d=Math.sqrt(R());return f(cx+Math.cos(a)*d*rx,cy+Math.sin(a)*d*ry,R(0,360))});
+const T=[
+['Granola',0,()=>blob(300,425,140,72,130,(x,y,r)=>`<ellipse cx="${x}" cy="${y}" rx="${R(9,15)}" ry="${R(6,9)}" transform="rotate(${r} ${x} ${y})" fill="${['#c47a2c','#e0a04e','#a85f1d','#efbd72'][R(0,4)|0]}"/>`)],
+['Kokos',1,()=>blob(432,250,58,100,48,(x,y,r)=>`<path d="M-24 0Q0-15 24-3Q4 9-24 0z" transform="translate(${x} ${y}) rotate(${r})" fill="${R()>.4?'#fffaf1':'#e8ddcd'}"/>`)],
+['Banane',1,()=>many(7,i=>{const a=2.35+i*.27,x=300+Math.cos(a)*172,y=292+Math.sin(a)*172;return `<g transform="translate(${x} ${y}) rotate(${i*50})"><ellipse cx="4" cy="6" rx="41" ry="38" fill="#7c0a2f" opacity=".35"/><ellipse rx="41" ry="38" fill="#f0cf6a"/><ellipse rx="35" ry="32" fill="#fdeeb4"/><path d="M0-15L3-4M13 8L4 3M-13 8L-4 3" stroke="#b98e3c" stroke-width="4" stroke-linecap="round"/></g>`})],
+['Erdbeeren',1,()=>[[258,185,-20],[318,150,30],[262,262,60],[340,222,-40],[318,300,10],[250,335,-70],[372,330,120]].map(([x,y,r])=>`<g transform="translate(${x} ${y}) rotate(${r})"><path d="M4-32C34-34 48-8 36 12S10 48 2 48-26 34-34 12-22-30 4-32z" fill="#7c0a2f" opacity=".35" transform="translate(4 6)"/><path d="M4-34C34-36 46-10 34 10S8 44 0 44-28 32-36 10-24-32 4-34z" fill="#e3202b"/><path d="M2-20C18-22 24-6 18 6S4 28 0 28-14 20-18 6-12-18 2-20z" fill="#ff8f86"/><path d="M-26-6l3 5M27-6l-3 5M-20 20l4 3M20 20l-4 3" stroke="#ffd98a" stroke-width="4" stroke-linecap="round"/></g>`).join('')],
+['Heidelbeeren',0,()=>[[300,205],[365,165],[295,115],[205,300],[285,310],[390,390],[215,390],[345,268]].map(([x,y])=>`<circle cx="${x+3}" cy="${y+5}" r="20" fill="#5c0824" opacity=".4"/><circle cx="${x}" cy="${y}" r="20" fill="#33417e"/><circle cx="${x-6}" cy="${y-7}" r="6" fill="#8390c9"/><circle cx="${x+3}" cy="${y+3}" r="6" fill="#1d2551"/>`).join('')],
+['Schoko',1,()=>blob(325,255,100,120,16,(x,y,r)=>`<path d="M-13 9L0-14L13 9Q0 17-13 9z" transform="translate(${x} ${y}) rotate(${r})" fill="#3a1a12" stroke="#6d3a29" stroke-width="2"/>`)],
+['Erdnussmus',0,()=>`<path d="M130 250C200 130 200 420 260 300S290 130 340 260 370 470 410 330 440 180 475 290" fill="none" stroke="#a8691f" stroke-width="16" stroke-linecap="round" transform="translate(3 5)" opacity=".5"/><path d="M130 250C200 130 200 420 260 300S290 130 340 260 370 470 410 330 440 180 475 290" fill="none" stroke="#eec06f" stroke-width="14" stroke-linecap="round"/>`],
+['Mango',0,()=>blob(215,215,70,60,9,(x,y,r)=>`<rect x="${x-20}" y="${y-20}" width="40" height="40" rx="8" transform="rotate(${r} ${x} ${y})" fill="#ffa51f" stroke="#e5820c" stroke-width="3"/>`)]];
+$('bowl').insertAdjacentHTML('beforeend',T.map((t,i)=>`<g id="t${i}" class="${t[1]?'':'off'}">${t[2]()}</g>`).join(''));
+$('chips').innerHTML=T.map((t,i)=>`<button type="button" id="c${i}" data-i="${i}" aria-pressed="${!!t[1]}">${t[0]}</button>`).join('');
+const sum=()=>{const n=T.filter(t=>t[1]).length;$('sum').textContent=(n?`${n} ${n>1?'Toppings':'Topping'}, `:'Pur und pink, ')+eur(6.9+n*.8)};sum();
+// 3D-Açaí-Bowl: kleine eigene WebGL2-Szene mit Instanzen und Schattenkarte
+function bowl3d(host,on,goal){
+ const cv=document.createElement('canvas'),gl=cv.getContext('webgl2',{alpha:true,premultipliedAlpha:true,antialias:true});if(!gl)return null;
+ const HEAD=`#version 300 es
+precision highp float;precision highp int;precision highp sampler2DShadow;
+`,HFN=`float hf(vec2 p){float r=length(p);return .97*uF+(1.-uW)*.075*min(uF*6.,1.)*(sin(p.x*7.+1.)*sin(p.y*6.+2.)+.5*sin(p.x*13.+p.y*9.))+uW*.017*sin(23.*r-atan(p.y,p.x))*smoothstep(.02,.25,r);}`,VS=HEAD+`layout(location=0)in vec3 aP;layout(location=1)in vec3 aN;layout(location=2)in vec4 iP;layout(location=3)in vec4 iQ;layout(location=4)in vec4 iS;
+uniform mat4 VP,LP;uniform float ry,uA,uO,uF,uW;uniform vec4 oQ;uniform vec3 oP,oS;uniform int K;HF
+out vec3 wp,wn,lp,ln,lq;out float sd;
+vec3 rot(vec4 q,vec3 v){return v+2.*cross(q.xyz,cross(q.xyz,v)+q.w*v);}
+void main(){vec3 p=aP,n=aN;lp=aP;ln=aN;sd=iS.w;
+ if(K<10){float t=clamp((uA-iP.w)/.5,0.,1.),b=max(uA-iP.w-.5,0.);float s=uA<iP.w?0.:1.-uO;
+  vec4 q=iQ;p=rot(q,p*iS.xyz)*s;n=rot(q,n/iS.xyz);p+=iP.xyz+oP*step(.5,float(K));p.y+=2.6*(1.-t*t)+.09*abs(sin(b*11.))*exp(-b*7.)+uO*uO*1.6;}
+ else if(K==10){float y=aP.y/.99;vec2 e=normalize(aP.xz);float t=hf(e*.95);p.y=y*t;p.xz=e*(.80+.2*p.y-.014);lp=p;}
+ else if(K==11){p.xz*=.80+.2*uF*.97;p.y=hf(p.xz);lp=p;}
+ else if(K==13){p.xz*=.79*uO;p.y=.025+.03*(1.-dot(aP.xz,aP.xz));}
+ else if(K>=30){p=rot(oQ,p*oS)+oP;n=rot(oQ,n/oS);}
+ float c=cos(ry),s=sin(ry);mat3 R=mat3(c,0,-s,0,1,0,s,0,c);wp=R*p;wn=R*n;vec4 l=LP*vec4(wp+normalize(wn)*.012,1);lq=l.xyz*.5+.5;gl_Position=VP*vec4(wp,1);}`,
+ FS=HEAD+`in vec3 wp,wn,lp,ln,lq;in float sd;uniform int K;uniform vec3 eye;uniform float uF,uW,uA;uniform sampler2DShadow SM;HF
+vec3 env(vec3 r){float w=smoothstep(.30,.36,r.x+.95)*smoothstep(.02,-.04,r.x)*smoothstep(.25,.33,r.y)*smoothstep(.93,.85,r.y);w*=.75+.25*step(.03,abs(r.x+.33));return mix(mix(vec3(.30,.10,.12),vec3(.80,.55,.60),smoothstep(-.6,.1,r.y)),vec3(.95,.92,.95),smoothstep(.0,.9,r.y))*.55+w*2.6+vec3(1.,.8,.6)*.7*smoothstep(.75,.95,r.x)*smoothstep(-.1,.3,r.y);}out vec4 O;
+float h(vec3 p){p=fract(p*.3183+.1);p*=17.;return fract(p.x*p.y*p.z*(p.x+p.y+p.z));}
+float vn(vec3 x){vec3 i=floor(x),f=fract(x);f=f*f*(3.-2.*f);return mix(mix(mix(h(i),h(i+vec3(1,0,0)),f.x),mix(h(i+vec3(0,1,0)),h(i+vec3(1,1,0)),f.x),f.y),mix(mix(h(i+vec3(0,0,1)),h(i+vec3(1,0,1)),f.x),mix(h(i+vec3(0,1,1)),h(i+1.),f.x),f.y),f.z);}
+float fb(vec3 p){return vn(p)*.5+vn(p*2.1+3.)*.3+vn(p*4.3+7.)*.2;}
+float cell(vec2 p){vec2 i=floor(p),f=fract(p);float m=9.;for(int y=-1;y<2;y++)for(int x=-1;x<2;x++){vec2 g=vec2(x,y);vec2 o=vec2(h(vec3(i+g,1.3)),h(vec3(i+g,7.7)));m=min(m,length(g+o-f));}return m;}
+const vec3 PU=vec3(.078,.006,.040),L=vec3(-.46,.79,.40);
+vec3 oat(vec3 p){float a=vn(p*2.);return mix(vec3(.26,.10,.025),vec3(.72,.42,.17),a);}
+vec3 bump(vec3 n,vec3 p,float f,float a){vec2 e=vec2(.06,0);float b=fb(p*f);return normalize(n-a*(vec3(fb(p*f+e.xyy),fb(p*f+e.yxy),fb(p*f+e.yyx))-b)/.06);}
+void main(){
+ vec3 n=normalize(wn),V=normalize(eye-wp),c=vec3(1);if(dot(n,V)<0.&&K<20)n=-n;float gs=40.,sp=.25,wr=.25,ao=1.;
+ float r01=fract(sd*7.31);
+ if(K==0){c=oat(lp*3.+sd*9.);n=bump(n,lp*1.+sd,7.,.35);sp=.12;}
+ else if(K==1){float fb1=vn(lp*vec3(3.,1.,14.)+sd*9.);c=mix(vec3(.60,.52,.42),vec3(.80,.755,.68),.25+.75*fb1)*vec3(1.17,1.13,1.07)*(.82+.22*r01);c*=1.-.30*smoothstep(.55,1.05,abs(lp.x)+.25*fb1)-.22*smoothstep(.25,.62,abs(lp.z));n=bump(n,lp*vec3(1.,1.,4.)+sd,2.,.05);sp=.16;gs=22.;wr=.08;}
+ else if(K==2){float r=length(lp.xz),a=atan(lp.z,lp.x);float seed=smoothstep(.17,.04,abs(r-.24))*smoothstep(.55,.95,abs(cos(a*1.5)));
+  c=mix(vec3(.78,.57,.20),vec3(.80,.60,.22),smoothstep(.45,.95,r));c=mix(c,vec3(.84,.70,.36),smoothstep(.50,.62,r)*smoothstep(.98,.80,r)*.8);c=mix(c,vec3(.80,.63,.32),.4*smoothstep(.45,.3,r));c=mix(c,vec3(.36,.20,.07),seed*.55);c*=.93+.09*vn(vec3(a*7.,r*3.,sd));if(abs(ln.y)<.5)c=vec3(.80,.60,.24);sp=.26;wr=.3;}
+ else if(K==3){float cut=step(.5,max(max(-ln.x,-ln.z),ln.y>.9?1.:0.));float sh=length(vec2(length(lp.xz),lp.y*.62));
+  vec2 g=vec2(atan(lp.x,lp.z)*3.2,lp.y*5.5);g.x+=.5*mod(floor(g.y),2.);vec2 f=fract(g)-.5;float se=smoothstep(.17,.1,length(f*vec2(1.6,1.)));
+  vec3 ou=mix(vec3(.72,.022,.012),vec3(.52,.004,.010),vn(lp*4.+sd));ou=mix(ou,vec3(.80,.50,.14),se*.8);
+  vec3 inn=mix(vec3(.86,.21,.115),vec3(.66,.018,.014),smoothstep(.06,.52,sh+.16*(vn(vec3(lp.x*3.,lp.y*14.,lp.z*3.)+sd)-.4)));c=mix(ou,inn,cut);gs=90.;sp=.55;wr=.35;}
+ else if(K==4){float bl=fb(lp*2.6+sd*20.);c=mix(vec3(.010,.014,.042),vec3(.105,.150,.285),smoothstep(.25,.75,bl)*(.55+.45*r01));float cr=length(lp.xz);if(lp.y>0.)c=mix(c,vec3(.008,.008,.02),smoothstep(.36,.2,cr)*.9);c=mix(c,vec3(.10,.02,.09),.2*r01);sp=.22;gs=26.;}
+ else if(K==5){c=mix(vec3(.050,.018,.010),vec3(.085,.036,.022),fb(lp*3.+sd));c*=1.-.35*smoothstep(.05,.0,abs(lp.x))*step(.2,ln.y);n=bump(n,lp+sd,3.,.06);sp=.42;gs=24.;}
+ else if(K==6){c=mix(vec3(.60,.29,.085),vec3(.74,.42,.15),fb(lp*3.));n=bump(n,lp,3.4,.12);sp=.5;gs=50.;}
+ else if(K==7){c=mix(vec3(.93,.36,.018),vec3(1.,.52,.05),fb(lp*2.+sd*5.));n=bump(n,lp+sd,2.2,.10);sp=.45;gs=60.;wr=.45;}
+ else if(K==10||K==11||K==30){ // Açaí-Püree: dunkel, cremig, leicht gefroren
+  vec3 q=K==30?lp*1.5+sd:vec3(wp.x,wp.y*1.6,wp.z)*1.6;if(K<30)q=lp*vec3(1.6,2.4,1.6);
+  float w=fb(q*2.3),w2=fb(q*7.),ic=vn(q*46.);c=PU*(.62+1.05*w);c=mix(c,vec3(.23,.055,.13),smoothstep(.52,.85,w2)*.32);
+  if(K==10){float fr_=smoothstep(.47,.66,fb(q*1.7+5.)+.10*w2);c=mix(c,vec3(.50,.33,.43),fr_*.72*(.6+.4*w2));sp=.12;ao=.72+.28*smoothstep(0.,.35,lp.y);n=bump(n,q,3.,.05);}
+  else{if(K==11){vec2 p=lp.xz;float e=.012,h0=hf(p);n=normalize(vec3(-(hf(p+vec2(e,0))-h0)/e,1.,-(hf(p+vec2(0,e))-h0)/e));float cc=cos(uA),s_=sin(uA);n.xz=mat2(cc,-s_,s_,cc)*n.xz;}
+   vec3 g=K==30?vec3(q.x*2.,q.y*9.,q.z*2.):vec3(q.x,1.,q.z)*2.4;n=bump(n,g,1.7,K==30?.10:.05);n=bump(n,q,13.,.10);c=mix(c,vec3(.55,.36,.46),smoothstep(.80,.97,ic)*.30);c*=.82+.36*smoothstep(.3,.7,fb(g*1.7));sp=.30;gs=16.;wr=.42;}}
+ else if(K==12){float a=atan(lp.x,lp.z),y=lp.y;vec2 g=vec2(a,y);float st=vn(vec3(sin(a)*2.2,y*9.+.8*sin(a*2.),cos(a)*2.2)),bl=fb(vec3(sin(a)*2.1,y*2.2,cos(a)*2.1)+2.);
+  float t=mod(a+3.14159+6.28318,6.28318)/6.28318;float hi=.62+.20*sin(a*3.+1.)+.45*(bl-.5);float m=smoothstep(.0,.05,y-.02)*smoothstep(hi+.04,hi-.05,y+.10*(st-.5))*smoothstep(.40,.50,bl+.24*st+.10*smoothstep(.3,.05,y));
+  m*=smoothstep(0.,.035,uW*1.06-t);if(m<.42)discard;
+  c=mix(vec3(.36,.165,.055),vec3(.60,.335,.140),st*.6+.4*bl);c*=.85+.3*vn(lp*30.);n=bump(n,vec3(sin(a)*2.2,y*10.,cos(a)*2.2),1.,.05);n=normalize(n+vec3(0,(smoothstep(.75,.42,m))*.5,0));sp=.5;gs=34.;wr=.45;ao=.9;}
+ else if(K==13){c=mix(vec3(.36,.165,.055),vec3(.58,.32,.13),fb(wp*4.));n=bump(n,wp,4.,.12);sp=.5;}
+ else if(K==31){sp=0.;}
+ else if(K==32){c=vec3(.80,.012,.06);sp=.5;gs=60.;}
+ else if(K==33){c=mix(vec3(.40,.18,.055),vec3(.62,.35,.14),fb(lp*6.));n=bump(n,lp,7.,.09);sp=.5;}
+ if(K==20){float r=length(lp.xz);O=vec4(.05,.03,.03,1.)*(.40*smoothstep(1.30,.70,length(lp.xz-vec2(.16,-.06))));O.rgb*=O.a;return;}
+ vec3 H=normalize(L+V);float nv=max(dot(n,V),0.),fr=pow(1.-nv,4.);
+ if(K==21||K==22){float a=atan(lp.x,lp.z);float s=pow(max(dot(n,H),0.),70.),s2=pow(max(dot(n,normalize(vec3(.75,.45,.5)+V)),0.),50.);
+  float e=K==21?.05+.5*fr+.05*smoothstep(1.02,1.12,lp.y):.32+.45*fr;e+=.30*smoothstep(.06,.0,lp.y)*float(K==21);
+  float al=clamp(e+s*.9+s2*.5,0.,.95);vec3 k=mix(vec3(.80,.80,.80),vec3(1),clamp(s+s2+.4*n.y,0.,1.));vec3 ev=env(reflect(-V,n));float ew=dot(ev,vec3(.33))*(.03+.42*fr);O=vec4(k*al,al)*(1.-ew*.5)+vec4(vec3(ew),ew)*.55;O=min(O,vec4(1));return;}
+ float sh=0.;for(int i=0;i<9;i++)sh+=texture(SM,vec3(lq.xy+(vec2(i%3,i/3)-1.)*.0016,lq.z-.0022));sh/=9.;if(K==10||K==12)sh=1.;
+ if(K==31){vec3 e_=env(reflect(-V,n));O=vec4(pow(e_*vec3(.80,.80,.84)*(.45+.55*sh),vec3(.4545)),1);return;}
+ if(K<10)ao=mix(.45,1.,smoothstep(.98,1.22,wp.y));if(K==11)ao=.92;if(K==30)ao=mix(.55,1.,smoothstep(.1,1.,wp.y));if(K==13)ao=.7;
+ float nl=dot(n,L),di=max((nl+wr)/(1.+wr),0.)*mix(.30,1.,sh);
+ vec3 li=vec3(1.0,.95,.88)*2.3*di+mix(vec3(.30,.24,.22),vec3(.62,.66,.72),n.y*.5+.5)*.85*ao;
+ vec3 q=c*li;q=max(mix(vec3(dot(q,vec3(.3,.6,.1))),q,1.14),0.);q+=sp*(pow(max(dot(n,H),0.),gs)*2.2*sh+fr*.25*ao);if(K!=10)q+=sp*(.045+.55*fr)*env(reflect(-V,n))*ao*mix(.4,1.,sh);
+ q=q*(1.+q*.12)/(1.+q*.62);O=vec4(pow(q,vec3(.4545)),1);}`;
+ const sh=(k,s)=>{const o=gl.createShader(k);gl.shaderSource(o,s.replace('HF',HFN));gl.compileShader(o);if(!gl.getShaderParameter(o,gl.COMPILE_STATUS))console.warn(gl.getShaderInfoLog(o));return o};
+ const prog=f=>{const p=gl.createProgram();gl.attachShader(p,sh(gl.VERTEX_SHADER,VS));gl.attachShader(p,sh(gl.FRAGMENT_SHADER,f));gl.linkProgram(p);if(!gl.getProgramParameter(p,gl.LINK_STATUS)){console.warn(gl.getProgramInfoLog(p));return null}const u={};for(const k of['VP','LP','ry','uA','uO','uF','uW','oQ','oP','oS','K','eye','SM'])u[k]=gl.getUniformLocation(p,k);return{p,u}};
+ const main=prog(FS),dep=prog(HEAD+'void main(){}');if(!main||!dep)return null;
+ // Formen
+ const grid=(nu,nv,f)=>{const p=[],ix=[];for(let j=0;j<=nv;j++)for(let i=0;i<=nu;i++)p.push(f(i/nu,j/nv));for(let j=0;j<nv;j++)for(let i=0;i<nu;i++){const a=j*(nu+1)+i,b=a+nu+1;ix.push(a,b,a+1,a+1,b,b+1)}
+  const m={},key=v=>v.map(x=>Math.round(x*5e3)).join();for(let i=0;i<ix.length;i+=3){const[a,b,c]=[p[ix[i]],p[ix[i+1]],p[ix[i+2]]],u=b.map((x,k)=>x-a[k]),v=c.map((x,k)=>x-a[k]),n=[u[1]*v[2]-u[2]*v[1],u[2]*v[0]-u[0]*v[2],u[0]*v[1]-u[1]*v[0]];for(const q of[a,b,c]){const o=m[key(q)]||(m[key(q)]=[0,0,0]);for(let k=0;k<3;k++)o[k]+=n[k]}}
+  const d=[];for(const q of p){const n=m[key(q)]||[0,1,0],l=Math.hypot(...n)||1;d.push(...q,n[0]/l,n[1]/l,n[2]/l)}return{d,ix}};
+ const join=(a,b)=>({d:a.d.concat(b.d),ix:a.ix.concat(b.ix.map(i=>i+a.d.length/6))});
+ const PI=Math.PI,S=Math.sin,C=Math.cos,pw=(x,e)=>Math.sign(x)*Math.abs(x)**e;
+ const ball=(nu,nv,g)=>grid(nu,nv,(u,v)=>{const a=-u*2*PI,b=v*PI;return g(S(b)*C(a),C(b),S(b)*S(a),a,b)});
+ const wob=(x,y,z,f)=>S(x*f+1)*S(y*f*1.3+2)*S(z*f*.9+.5);
+ const G=[
+  ball(12,8,(x,y,z)=>{const k=1+.32*wob(x,y,z,3.1)+.18*wob(z,x,y,5.7);return[x*k,y*k*.8,z*k]}),
+  grid(16,8,(u,v)=>{const x=u*2-1,z=v*2-1,w=.62*(1-.55*Math.abs(x)**2.6)*(1+.09*S(u*9)+.05*S(u*19));return[x*(1+.10*S(v*9)),.20*x*x+.16*z*z*w-.05+.03*S(x*7+z*3),z*w+.12*x*x]}),
+  ball(24,8,(x,y,z)=>{const r=Math.hypot(x,z)||1e-6,k=r**.28/r;return[x*k,pw(y,.45)*.19,z*k]}),
+  (()=>{const pr=t=>.72*S(PI*t)**.62*(1-.42*t),y=t=>.95-1.9*t,cut=.30,P=v=>v<.12?[pr(cut)*v/.12,y(cut)]:(t=>[pr(t),y(t)])(cut+(1-cut)*(v-.12)/.88);
+   return join(join(grid(14,20,(u,v)=>{const a=u*PI/2,[q,h]=P(v);return[S(a)*q,h,C(a)*q]}),grid(6,20,(u,v)=>{const[q,h]=P(v);return[0,h,u*q]})),grid(6,20,(u,v)=>{const[q,h]=P(v);return[(1-u)*q,h,0]}))})(),
+  ball(18,14,(x,y,z,a,b)=>{const r=Math.hypot(x,z),d=y>0?-.24*Math.exp(-((r/.24)**2))+.06*Math.exp(-(((r-.33)/.07)**2))*(1+.6*C(a*5)):0;return[x,y*.88+d,z]}),
+  ball(20,14,(x,y,z)=>[x,y>0?pw(y,.8)*.42:y*.16,z*.86]),
+  ball(40,26,(x,y,z)=>{const t=Math.atan2(z,x),k=1+.10*S(t*2+y*4)+.07*S(y*9+t*3)+.05*wob(x,y,z,7);return[x*k*(1-.32*Math.max(y,0)),y*k+.25*Math.max(y,0)**3*(1+S(t)),z*k*(1-.32*Math.max(y,0))]}),
+  ball(16,12,(x,y,z)=>{const k=1+.07*wob(x,y,z,2.6);return[pw(x,.42)*k,pw(y,.42)*k,pw(z,.42)*k]})];
+ // Werkzeug: Eisportionierer, Streichpalette, Açaí-Kugel
+ const SC=ball(48,36,(x,y,z,a,q)=>{const k=1+.035*wob(x,y,z,4)+.022*S(y*17+S(a*2)*1.6)+.018*wob(z,y,x,11)+(y<-.25?.10*(.5+.5*S(a*7+S(a*3)*2)):0);return[x*k,y*(y<0?.86:1)*k,z*k]}),
+  shell=join(grid(36,12,(u,v)=>{const a=-u*2*PI,q=v*PI*.5;return[S(q)*C(a)*1.07,C(q)*1.07,S(q)*S(a)*1.07]}),grid(36,2,(u,v)=>{const a=-u*2*PI,k=1.07-.05*v;return[C(a)*k,-.01*v,S(a)*k]})),
+  rod=(r,l0,l1)=>grid(16,40,(u,v)=>{const a=-u*2*PI,t=v<.05?S(v/.05*PI/2):v>.95?S((1-v)/.05*PI/2):1;return[C(a)*r*t,l1-(l1-l0)*v,S(a)*r*t]}),
+  blade=ball(24,16,(x,y,z)=>[pw(x,.45)*.15,.30+pw(y,.5)*.30,z*.016+.0*y]);
+ const RR=y=>.80+.2*y;
+ const side=grid(72,14,(u,v)=>{const a=u*2*PI,y=(1-v)*.99,r=RR(y)-.012;return[S(a)*r,y,C(a)*r]}),top=grid(96,40,(u,v)=>{const a=u*2*PI,r=v*.985;return[S(a)*r,0,C(a)*r]}),
+  cup=grid(80,6,(u,v)=>{const a=u*2*PI,y=1.18*(1-v),r=RR(y);return[S(a)*r,y,C(a)*r]}),rim=grid(80,10,(u,v)=>{const a=u*2*PI,b=v*2*PI,r=1.05+C(b)*.03;return[S(a)*r,1.185+S(b)*.022,C(a)*r]}),smear=grid(120,20,(u,v)=>{const a=u*2*PI,y=.98*(1-v),q=RR(y)-.006;return[S(a)*q,y,C(a)*q]}),fl=grid(1,1,(u,v)=>[(u-.5)*4,.001,(v-.5)*-4]);
+ // Platzierung der Toppings
+ let sd=29;const R=(a=0,b=1)=>{sd=sd*48271%2147483647;return a+(b-a)*sd/2147483647};
+ const quat=(ax,ay,az,w)=>{const l=Math.hypot(ax,ay,az)||1,s=S(w/2)/l;return[ax*s,ay*s,az*s,C(w/2)]},mul=(a,b)=>[a[3]*b[0]+a[0]*b[3]+a[1]*b[2]-a[2]*b[1],a[3]*b[1]-a[0]*b[2]+a[1]*b[3]+a[2]*b[0],a[3]*b[2]+a[0]*b[1]-a[1]*b[0]+a[2]*b[3],a[3]*b[3]-a[0]*b[0]-a[1]*b[1]-a[2]*b[2]],rq=()=>quat(R(-1,1),R(-1,1),R(-1,1),R(0,6.28));
+ const dg=PI/180,dome=r=>1.03+.13*Math.max(0,1-r*r),I=G.map(()=>[]);
+ const put=(k,x,y,z,q,s,w)=>I[k].push(x,y,z,w??R(0,.7),...q,...(s.length?s:[s,s,s]),R());
+ const pack=(n,a0,a1,r0,r1,min,f)=>{const pts=[];for(let i=0;i<6000&&pts.length<n;i++){const a=R(a0,a1)*dg,r=Math.sqrt(R(r0*r0,r1*r1)),p=[C(a)*r,S(a)*r];if(pts.every(q=>Math.hypot(q[0]-p[0],q[1]-p[1])>min)){pts.push(p);f(p[0],p[1],r,a,pts.length)}}};
+ pack(290,0,360,0,.955,.066,(x,z,r)=>put(0,x,dome(r)-.02+R(-.02,.03),z,rq(),r>.88?R(.045,.06):R(.055,.095)));
+ const up=1.0;
+ // Banane: links am Rand entlang, jede Scheibe liegt auf der vorigen
+ [[-.40,-.70],[-.66,-.43],[-.72,-.11],[-.67,.22],[-.47,.50],[-.20,.72]].forEach(([x,z],i)=>put(2,x*.95,up+.055+i*.012,z*.95,mul(quat(1,0,-.25,.20+.03*(i%2)),quat(0,1,0,R(0,6))),R(.262,.285),i*.16));
+ // Erdbeerstücke: Reihe durch die Mitte
+ [[-.25,-.84,0],[-.34,-.55,1],[-.02,-.64,2],[-.05,-.33,3],[-.29,-.12,0],[.02,-.03,1],[-.20,.16,2],[.05,.24,0],[-.08,.48,1],[.30,.53,3],[.13,.76,2]].forEach(([x,z,k],i)=>{
+  const Q=(y,w)=>mul(quat(0,1,0,y),quat(-1,0,1,w)),o=[Q(2.4,1.25),mul(quat(0,1,0,.7),quat(1,0,-.4,.9)),Q(.9,1.75),Q(4.6,1.45)][k];put(3,x*.95,up+(k==1?.13:.07)+R(-.01,.02),z*.95,mul(quat(0,1,0,R(-.5,.5)),o),R(.345,.385),i*.10)});
+ // Schokodrops: neben den Erdbeeren, ein paar obendrauf
+ [[.13,-.82],[.31,-.78],[.22,-.52],[.17,-.18],[.27,-.10],[.14,.05],[.24,.10],[.33,.02],[.19,.20],[.21,-.34],[.52,.56],[.62,.60],[.46,.70],[.58,.46],[.34,.76],[.28,.33]].forEach(([x,z],i)=>put(5,x*.95,up+.035+(i%3)*.028,z*.95,mul(quat(R(-1,1),0,R(-1,1),R(0,.55)),quat(0,1,0,R(0,6))),R(.082,.098),R(0,.8)));
+ [[-.33,-.05],[.04,-.28],[.12,.50]].forEach(([x,z])=>put(5,x*.95,up+.35,z*.95,quat(R(-1,1),0,R(-1,1),R(.1,.4)),.092,R(.9,1.2)));
+ // Kokoschips: große Späne rechts
+ for(let i=0;i<34;i++){const a=R(0,6.28),q=Math.sqrt(R()),x=.60+C(a)*q*.27,z=-.10+S(a)*q*.56;if(Math.hypot(x,z)>.90)continue;put(1,x,up+.05+.07*(1-q)+i*.0052,z,mul(quat(0,1,0,R(-.6,.6)+PI/2),quat(R(-1,1),0,R(-1,1),R(0,.30))),[R(.16,.24),.16,R(.15,.20)],i*.022)}
+ [[.24,-.50],[.33,-.60],[.30,.32],[.42,.40]].forEach(([x,z])=>put(1,x,up+.10,z,mul(quat(0,1,0,R(0,6)),quat(1,0,.4,R(-.3,.3))),[.17,.15,.16],1.05));
+ // Extras zum Dazuwählen
+ [[.06,.60],[.24,.64],[.42,.52],[.16,.44],[.36,.68],[.28,.42],[-.04,.74],[.50,.36],[.20,.80]].forEach(([x,z],i)=>put(4,x,up+(i<6?.27:.20),z,mul(quat(R(-1,1),0,R(-1,1),R(0,1.2)),quat(0,1,0,R(0,6))),R(.10,.118)));
+ put(6,.03,up+.30,-.04,quat(0,1,0,.6),[.27,.21,.25],0);put(6,.13,up+.27,.08,quat(0,1,0,2.2),[.16,.13,.15],.12);
+ [[-.30,-.62],[-.12,-.72],[-.44,-.48],[-.18,-.50],[.02,-.58],[-.30,-.34]].forEach(([x,z],i)=>put(7,x,up+.27,z,mul(quat(0,1,0,R(0,6)),quat(R(-1,1),0,R(-1,1),R(0,.5))),[R(.09,.11),R(.08,.1),R(.09,.115)]));
+ const one=[0,0,0,0,0,0,0,1,1,1,1,0],mk=(g,inst)=>{const v=gl.createVertexArray();gl.bindVertexArray(v);gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(g.d),gl.STATIC_DRAW);
+  for(const k of[0,1]){gl.enableVertexAttribArray(k);gl.vertexAttribPointer(k,3,gl.FLOAT,false,24,k*12)}
+  gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(inst),gl.STATIC_DRAW);for(const k of[0,1,2]){gl.enableVertexAttribArray(2+k);gl.vertexAttribPointer(2+k,4,gl.FLOAT,false,48,k*16);gl.vertexAttribDivisor(2+k,1)}
+  gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ELEMENT_ARRAY_BUFFER,new Uint16Array(g.ix),gl.STATIC_DRAW);return{v,n:g.ix.length,c:inst.length/12}};
+ const M=G.map((g,i)=>mk(g,I[i])),mS=mk(side,one),mT=mk(top,one),mC=mk(cup,one),mR=mk(rim,one),mF=mk(fl,one),mSm=mk(smear,one),mK=mk(SC,one),mH=mk(shell,one),mG=mk(rod(.055,1.15,2.2),one),mN=mk(rod(.03,.55,1.3),one),mB=mk(blade,one),mBH=mk(rod(.034,.55,1.75),one),F13=mT,mBl=mk(ball(20,14,(x,y,z)=>[x*.13*(1+.2*wob(x,y,z,4)),.24+y*.20,z*.055+.03]),one);
+ // Schattenkarte
+ const SZ=1024,tx=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,tx);gl.texStorage2D(gl.TEXTURE_2D,1,gl.DEPTH_COMPONENT24,SZ,SZ);
+ for(const[k,v]of[[gl.TEXTURE_MIN_FILTER,gl.LINEAR],[gl.TEXTURE_MAG_FILTER,gl.LINEAR],[gl.TEXTURE_COMPARE_MODE,gl.COMPARE_REF_TO_TEXTURE],[gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE],[gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE]])gl.texParameteri(gl.TEXTURE_2D,k,v);
+ const fb=gl.createFramebuffer();gl.bindFramebuffer(gl.FRAMEBUFFER,fb);gl.framebufferTexture2D(gl.FRAMEBUFFER,gl.DEPTH_ATTACHMENT,gl.TEXTURE_2D,tx,0);gl.drawBuffers([gl.NONE]);gl.bindFramebuffer(gl.FRAMEBUFFER,null);
+ const nrm=v=>{const l=Math.hypot(...v);return v.map(x=>x/l)},cr=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]],dt=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2];
+ const look=(e,t)=>{const z=nrm(e.map((x,i)=>x-t[i])),x=nrm(cr([0,1,0],z)),y=cr(z,x);return[x[0],y[0],z[0],0,x[1],y[1],z[1],0,x[2],y[2],z[2],0,-dt(x,e),-dt(y,e),-dt(z,e),1]};
+ const mm=(a,b)=>{const o=[];for(let c=0;c<4;c++)for(let r=0;r<4;r++)o.push(a[r]*b[c*4]+a[4+r]*b[c*4+1]+a[8+r]*b[c*4+2]+a[12+r]*b[c*4+3]);return o};
+ const LP=mm([1/1.35,0,0,0,0,1/1.35,0,0,0,0,-2/6,0,0,0,-1,1],look([-1.38,3.37,1.2],[0,1,0]).map(x=>x));LP[14]=LP[14];
+ let eye=[0,4.35,5.1];
+ const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+ const RD=8.3,st=on.map(o=>({on:!!o,a:9,o:o?0:1})),rain=()=>{let k=0;[0,2,3,5,1,4,7,6].forEach(i=>{const s=st[i];if(s.on){s.a=-RD-.75*k++;s.o=0}})};if(!calm)rain();
+ const cap=document.createElement('div');cap.className='cap';cap.setAttribute('aria-hidden','true');
+ const ez=(x,a,c)=>{x=Math.min(1,Math.max(0,(x-a)/(c-a)));return x*x*(3-2*x)},mix=(a,c,t)=>a+(c-a)*t;
+ const SP=[[.02,.40,.36],[-.35,.41,-.14],[.35,.41,-.15],[0,.86,.02]],TS=[2.2,3.1,4.0,4.9],SR=.43;
+ let cl=calm?99:goal(),ry=0,t0=0,q=Math.min(devicePixelRatio||1,2.4),vis=false,raf=0,last=0,slow=0,drag=null,spin=0;
+ const draw=()=>{const w=Math.max(2,cv.clientWidth*q|0),hh=Math.max(2,cv.clientHeight*q|0);if(cv.width!=w||cv.height!=hh){cv.width=w;cv.height=hh}
+  const cz=ez(cl,8.2,11.2);eye=[0,mix(4.35,5.95,cz),mix(5.1,3.25,cz)];const as=w/hh,f=1/Math.tan(as<1?Math.min(.55,.205/as):.285),nr=2,fa=12,VP=mm([f/as,0,0,0,0,f,0,0,0,0,(fa+nr)/(nr-fa),-1,0,0,2*fa*nr/(nr-fa),0],look(eye,[0,mix(.79,.86,cz),0]));
+  const sp=ez(cl,5.95,8.0),E=Math.pow(sp,.8),go=(P,m,k,s)=>{gl.uniform1i(P.u.K,k);gl.uniform1f(P.u.uA,s?s.a:9);gl.uniform1f(P.u.uO,s?s.o:0);gl.bindVertexArray(m.v);gl.drawElementsInstanced(gl.TRIANGLES,m.n,gl.UNSIGNED_SHORT,0,m.c)};
+  const ob=(P,m,k,p,qt,s)=>{gl.uniform3fv(P.u.oP,p);gl.uniform4fv(P.u.oQ,qt);gl.uniform3fv(P.u.oS,s);go(P,m,k)};
+  const tools=P=>{
+   // Nussmus an die Wand streichen
+   if(cl<2.35){const u=ez(cl,.3,2.0),th=-PI/2-u*2*PI*1.02,en=1-ez(cl,0,.35)+ez(cl,2.0,2.35),y=.12+.12*(1+S(u*19)),p=[C(th)*.70,y+en*2.2,S(th)*.70],qt=mul(quat(0,1,0,PI/2-th),quat(1,0,0,-.22)),o=[1,1,1];ob(P,mB,31,p,qt,o);ob(P,mBH,32,p,qt,o);if(cl<2.05)ob(P,mBl,33,p,qt,[1,1-.35*u,1-.5*u])}
+   // Açaí-Kugeln setzen
+   if(sp<.97)SP.forEach((c,i)=>{const t=cl-TS[i];if(t<0)return;const inn=ez(t,0,.42),f=Math.min(1,Math.max(0,(t-.46)/.26)),y0=1.74,b=t>.72?Math.exp(-(t-.72)*7)*C((t-.72)*17):0,sy=(1-.10*(f>=1)-.17*b)*(1-.72*sp),sx=(1+.05*(f>=1)+.09*b)*(1-.24*sp);
+    const y=f>0?mix(y0,c[1],f*f):y0+(1-inn)*.9,x=c[0]+(1-inn)*1.5,qt=quat(0,1,0,i*1.9);ob(P,mK,30,[x,mix(y,y*.42,sp),c[2]],qt,[SR*sx,SR*sy,SR*sx]);
+    if(t<1.0){const lf=ez(t,.46,.95),hp=[c[0]+(1-inn)*1.5+lf*1.2,y0+.03+(1-inn)*.9+lf*1.1,c[2]],hq=quat(0,0,1,-.12-.75*S(Math.min(1,Math.max(0,(t-.36)/.3))*PI)*.45),o=[SR,SR,SR];ob(P,mH,31,hp,hq,o);const h2=mul(hq,quat(0,0,1,-1.02));ob(P,mN,31,hp,h2,[1,.62,1]);ob(P,mG,32,hp,h2,[1,.62,1])}});
+   // glatt streichen
+   if(cl>5.6&&cl<8.45){const u=ez(cl,5.95,8.0),th=.9+u*4*PI,en=1-ez(cl,5.6,5.95)+ez(cl,8.0,8.45),a=.97*E+.05,p=[-C(th)*.38,a+en*1.6+(1-sp)*.35,-S(th)*.38],qt=mul(quat(0,1,0,PI/2-th),quat(1,0,0,.98)),o=[1.25,1.35,1];ob(P,mB,31,p,qt,o);ob(P,mBH,32,p,qt,[1,1.35,1])}};
+  const tops=P=>{const g=st[0];gl.uniform3f(P.u.oP,0,g.a>.3?.10*(1-g.o)*ez(g.a,.3,.9):0,0);st.forEach((s,i)=>{if(s.o<1&&s.a>0)go(P,M[i],i,s)})};
+  const use=(P,v)=>{gl.useProgram(P.p);gl.uniformMatrix4fv(P.u.VP,false,v);gl.uniformMatrix4fv(P.u.LP,false,LP);gl.uniform1f(P.u.ry,ry+spin);gl.uniform1f(P.u.uF,E);gl.uniform1f(P.u.uW,sp)};
+  gl.enable(gl.DEPTH_TEST);gl.disable(gl.BLEND);gl.depthMask(true);
+  gl.bindFramebuffer(gl.FRAMEBUFFER,fb);gl.viewport(0,0,SZ,SZ);gl.clear(gl.DEPTH_BUFFER_BIT);use(dep,LP);tops(dep);tools(dep);
+  gl.bindFramebuffer(gl.FRAMEBUFFER,null);gl.viewport(0,0,w,hh);gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);use(main,VP);gl.uniform3fv(main.u.eye,eye);gl.uniform1i(main.u.SM,0);
+  gl.enable(gl.BLEND);gl.blendFunc(gl.ONE,gl.ONE_MINUS_SRC_ALPHA);gl.depthMask(false);go(main,mF,20);gl.disable(gl.BLEND);gl.depthMask(true);
+  const nb=ez(cl,.3,2.0);if(cl>.3){gl.uniform1f(main.u.uW,nb);go(main,mSm,12);gl.uniform1f(main.u.uW,sp);if(E<.5)go(main,F13,13,{a:9,o:ez(cl,.4,1.6)})}
+  if(E>.01){go(main,mS,10);go(main,mT,11,{a:ry+spin,o:0})}tools(main);tops(main);
+  const tx=cl<2.1?'Zuerst das Nussmus':cl<5.8?'Açaí hinein':cl<8.3?'Glatt streichen':cl<12?'Und jetzt alles drauf':'';if(cap.textContent!=tx)cap.textContent=tx;
+  gl.enable(gl.BLEND);gl.depthMask(false);go(main,mC,21);go(main,mR,22);gl.depthMask(true)};
+ const step=d=>{cl+=(goal()-cl)*(1-Math.exp(-d*8));let k=0;[0,2,3,5,1,4,7,6].forEach(i=>{const s=st[i];if(cl<RD-.4)s.man=0;if(s.man)s.a+=d;else if(s.on)s.a=cl-RD-.75*k++;s.o=s.on?Math.max(0,s.o-d*9):Math.min(1,s.o+d*3)});if(!drag)t0+=d;spin=S(t0*.35)*.38};
+ const loop=n=>{raf=0;if(!vis)return;const d=last?(n-last)/1000:0;last=n;if(d>.03)slow++;else slow=Math.max(0,slow-1);if(slow>16&&q>.8){q=Math.max(.8,q*.82);slow=0}if(!calm)step(Math.min(d,.05));draw();if(!calm)raf=requestAnimationFrame(loop)};
+ host.replaceChildren(cv);cv.id='bowl3';cv.setAttribute('role','img');cv.setAttribute('aria-label','Açaí Bowl im durchsichtigen Becher mit den gewählten Toppings, drehbar');
+ cv.onpointerdown=e=>{drag={x:e.clientX,r:ry,t:e.timeStamp,m:0};cv.setPointerCapture(e.pointerId)};cv.onpointermove=e=>{if(drag){drag.m=Math.max(drag.m,Math.abs(e.clientX-drag.x));ry=drag.r+(e.clientX-drag.x)*.011;if(calm)draw()}};cv.onpointercancel=()=>drag=null;cv.onpointerup=e=>{if(drag&&drag.m<6&&e.timeStamp-drag.t<350&&!calm){let k=0;st.forEach(s=>{if(s.on){s.man=1;s.a=-.22*k++;s.o=0}})}drag=null};
+ new IntersectionObserver(l=>{vis=l[l.length-1].isIntersecting;last=0;if(vis&&!raf)raf=requestAnimationFrame(loop)},{threshold:.05}).observe(cv);
+ return{set(i,v){const s=st[i];s.on=v;if(!calm)s.man=1;if(calm){s.o=v?0:1;s.a=9;draw()}else if(v){s.a=0;s.o=0}},test(sec,r){vis=false;q=2;for(let i=0;i<sec*50;i++)step(.02);if(r!=null){ry=r;spin=0}draw()},cv}}
+
+// ---- Scrollen steuert die Geschichte
+const still=matchMedia('(prefers-reduced-motion:reduce)').matches,S0=$('start'),BG=['#ff94b5','#f6b04a','#c79bf2','#ee8fd6','#ff7fa6','#ff94b5'];
+const prog=e=>{const r=e.getBoundingClientRect(),h=r.height-innerHeight;return h>0?Math.min(1,Math.max(0,-r.top/h)):1};
+const goal=()=>{const p=prog(S0);return p<.03?13:p<.15?13*(1-(p-.03)/.12):Math.min(13,13*(p-.15)/.76)};
+let cur_=-1;const story=()=>{const p=prog(S0),c=goal(),n=p<.09?0:p>.9?5:c<2.15?1:c<5.8?2:c<8.3?3:4;if(n==cur_)return;cur_=n;S0.style.setProperty('--c',BG[n]);S0.classList.toggle('fin',n==5);
+ for(const q of['.ti','.co'])[...S0.querySelector(q).children].forEach((e,i)=>{e.classList.toggle('on',i==n);e.classList.toggle('past',i<n)})};
+if(still){S0.classList.add('still','fin');S0.querySelector('.ti').children[0].classList.add('on');S0.querySelector('.co').children[5].classList.add('on')}else{addEventListener('scroll',story,{passive:true});addEventListener('resize',story);story()}
+const b3=bowl3d($('pic'),T.map(t=>t[1]),goal);
+$('chips').onclick=e=>{const b=e.target.closest('button');if(!b)return;const t=T[b.dataset.i];t[1]=t[1]?0:1;b.setAttribute('aria-pressed',!!t[1]);if(b3)b3.set(+b.dataset.i,!!t[1]);else $('t'+b.dataset.i).classList.toggle('off',!t[1]);sum()};
+
+document.querySelectorAll('.zeb').forEach(z=>z.innerHTML=many(42,i=>{const x=i*40-20+R(-6,6),w=R(9,15),k=R(-26,26),m=R(30,90),h=i%3;return h==1?`<path d="M${x} -5C${x+k} 30 ${x-k} ${m} ${x+k/2} ${m+22}C${x-k+w} ${m} ${x+k+w} 30 ${x+w+6} -5z" fill="#1c1717"/>`:h?`<path d="M${x} 125C${x+k} 90 ${x-k} ${120-m} ${x+k/2} ${m*.2}C${x-k+w} ${120-m} ${x+k+w} 90 ${x+w+8} 125z" fill="#1c1717"/>`:`<path d="M${x} -5C${x+k} 40 ${x-k} 80 ${x+k/2} 125h${w+4}C${x-k+w+6} 80 ${x+k+w+6} 40 ${x+w} -5z" fill="#1c1717"/>`}));
+
+$('menu').innerHTML=[
+['Bowls',[['Pink Panik',9.9,'Açaí, Banane, Erdbeere, Granola, Kokos'],['Nussknacker',10.5,'Açaí, Erdnussmus, Schoko, Heidelbeeren'],['Chia bis elf',7.9,'Chiapudding, Beeren, geröstete Mandeln']]],
+['Shakes und Matcha',[['Matcha Sprudel',5.9,'Matcha auf Eis mit Zitrone und Soda'],['Bananenbrot',6.5,'Banane, Hafer, Zimt, Espresso'],['Leo Latte',4.6,'Cappuccino mit Leopardenmuster aus Kakao']]],
+['Kuchen ohne Zuckerzusatz',[['Schokokuchen',4.9,'Dunkel, saftig, mit Datteln gesüßt'],['Käsekuchen',4.9,'Mit Himbeeren und Mandelboden'],['Zimtschnecke',4.2,'Samstag und Sonntag, solange da']]]
+].map(([h,l])=>`<div><h3>${h}</h3><dl>${l.map(([n,p,d])=>`<div><dt>${((l,x)=>l?`<a href="#${l}">${x}</a>`:x)((/Leo/.test(n)?"leo":/Matcha/.test(n)?"matcha":/Cocktail/.test(n)?"bar":/^Pink/.test(n)?"start":""),n)}</dt><dd class="pr">${eur(p)}</dd><dd class="tx">${d}</dd></div>`).join('')}</dl></div>`).join('');
+
+// Drinks: clip = Innenraum, out = Glas, y = Füllhöhe, b = Boden
+const wave=(y,c)=>`<path class="wave" d="M-120 ${y}${'q30 -9 60 0t60 0'.repeat(5)}V400H-120z" fill="${c}"/>`;
+const ice=(l,c)=>l.map(([x,y,r],i)=>`<g transform="rotate(${r} ${x} ${y})"><rect class="bob" style="animation-delay:-${i*.9}s" x="${x-20}" y="${y-20}" width="40" height="40" rx="8" fill="${c}" opacity=".5" stroke="#fff" stroke-width="2"/></g>`).join('');
+const drink=(o,i)=>`<button type="button" class="drink" aria-label="${o.a}, nochmal einschenken"><svg viewBox="0 0 240 340" preserveAspectRatio="xMidYMax meet" aria-hidden="true"><defs><clipPath id="k${i}"><path d="${o.clip}"/></clipPath><linearGradient id="g${i}" gradientUnits="userSpaceOnUse" x1="0" y1="${o.y}" x2="0" y2="${o.b}"><stop stop-color="${o.c[0]}"/><stop offset="1" stop-color="${o.c[1]}"/></linearGradient></defs>
+<g clip-path="url(#k${i})">${o.base||''}<g class="fill" style="--h:${(o.fb||o.b)-o.y+12}px">${wave(o.y,`url(#g${i})`)}${ice(o.ice||[],o.ic||'#fff')}</g>${many(o.bub||0,n=>`<circle class="bub" style="animation-delay:${3+n*.45}s" cx="${R(92,148)}" cy="${o.b-12-R(0,30)}" r="${R(2,4)}" fill="#fff" opacity="0"/>`)}</g>
+<rect class="stream" x="${o.sx||116}" y="-10" width="9" height="${(o.fb||o.b)+4}" rx="4" fill="${o.c[0]}"/>
+<path d="${o.out}" fill="none" stroke="#fff6e6" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>${o.shine||''}<g class="gar">${o.gar}</g></svg></button>`;
+const leaf=many(8,n=>`<path d="M0 ${-14-n*11}l-17 -11M0 ${-14-n*11}l17 -11" stroke="#6f9a5b" stroke-width="5" stroke-linecap="round"/>`);
+const C=[
+{n:'Goldstück',t:'Passionsfrucht, Vanille, Wodka, Limette',p:11.5,a:'Oranger Cocktail',y:92,b:206,c:['#ffc23f','#ea6a18'],clip:'M34 70L118 208h4L206 70z',out:'M24 62h192L120 212zM120 212v108M76 324h88',shine:'<path d="M58 88l34 54" stroke="#fff" stroke-width="6" stroke-linecap="round" opacity=".5"/>',
+ gar:'<g class="sway"><path d="M146 92l44-66" stroke="#e8ddcd" stroke-width="4" stroke-linecap="round"/><circle cx="160" cy="70" r="17" fill="#ffd35a"/><circle cx="160" cy="70" r="11" fill="#ff9d2e"/><g fill="#fff"><circle cx="186" cy="24" r="6"/><circle cx="197" cy="31" r="6"/><circle cx="193" cy="43" r="6"/><circle cx="180" cy="43" r="6"/><circle cx="175" cy="31" r="6"/></g><circle cx="186" cy="34" r="5" fill="#ffc23f"/></g>'},
+{n:'Rote Gasse',t:'Bitterorange, Blutorange, Soda, viel Eis',p:10.5,a:'Roter Longdrink',y:84,b:324,c:['#ff3a3c','#8d0016'],bub:7,ice:[[106,122,-9],[134,172,12],[106,226,-6]],ic:'#ff9a92',clip:'M74 50h92l-8 276H82z',out:'M70 48h100l-9 282H79z',shine:'<path d="M88 108l5 190" stroke="#fff" stroke-width="6" stroke-linecap="round" opacity=".5"/>',
+ gar:'<path class="sway" d="M92 62c-22-30 14-48 24-26s34 4 24-20" fill="none" stroke="#ff8a1f" stroke-width="12" stroke-linecap="round"/>'},
+{n:'Winterzebra',t:'Rum, Kokos, Cranberry, Rosmarin',p:11,a:'Heller Drink mit Cranberrys und Rosmarin',y:184,b:326,c:['#fffaf2','#e6d3c6'],ice:[[92,226,-10],[146,240,14]],ic:'#fff',clip:'M42 152h156l-12 176H54z',out:'M38 150h164l-13 180H51z',shine:'<path d="M66 224l100 90M116 214l66 56M58 266l54 50M174 224L74 314M126 214l-66 56M182 266l-54 50" stroke="#cbb09f" stroke-width="3" opacity=".8"/>',
+ gar:`<g transform="translate(152 186) rotate(20)"><g class="sway"><path d="M0 0V-112" stroke="#55733f" stroke-width="6" stroke-linecap="round"/>${leaf}</g></g><g fill="#c1062c"><circle cx="82" cy="180" r="14"/><circle cx="112" cy="187" r="14"/><circle cx="98" cy="165" r="13"/></g><g fill="#ff8c96"><circle cx="78" cy="175" r="4"/><circle cx="108" cy="182" r="4"/><circle cx="94" cy="160" r="4"/></g>`}];
+$('shelf').innerHTML=C.map((o,i)=>`<figure><span class="big" aria-hidden="true">${["Gold","Rot","Rum"][i]}</span><div class="g">${drink(o,i)}</div><figcaption><h3>${o.n}</h3><span>${o.t}</span><b>${eur(o.p)}</b></figcaption></figure>`).join('');
+// 3D-Matcha: Volumen-Raymarching in WebGL2
+const FS=`#version 300 es
+precision highp float;precision highp sampler3D;
+uniform vec2 S;uniform float T,Y;const float M=@M@;uniform sampler3D N;out vec4 O;
+float A=.5,B=.125,H=1.6,W=1.02,STOP=7.;
+float n(vec3 p){return texture(N,p).r;}
+float smin(float a,float b,float k){float h=clamp(.5+.5*(b-a)/k,0.,1.);return mix(b,a,h)-k*h*(1.-h);}
+// Abstand zur Wolke, kleiner 0 = innen
+float map(vec3 p,out float puff){
+ float t=max(T-.55,0.),front=W-1.0*(1.-exp(-t*.75))*1.06;
+ float g=1.-exp(-max(t-1.1,0.)*.36),late=smoothstep(STOP,STOP+5.,T);
+ vec3 q=p;float sw=(W-p.y);
+ q.x+=.05*sin(p.y*6.+T*.7)*sw+.03*sin(p.y*13.-T);q.z+=.05*cos(p.y*5.-T*.6)*sw;
+ float rad=(.05+.13*pow(max(sw,0.),.9))*(1.-late*.35);
+ float col=max(length(q.xz)-rad,front-p.y);
+ float head=length((q-vec3(0,max(front,.1),0))*vec3(1,1.15,1))-(.07+.12*min(t*.7,1.));
+ float d=smin(col,head,.12);
+ float R=.1+.42*g,h=.12+.5*g;
+ float cone=(length(p.xz)-R*pow(clamp(1.-p.y/h,0.,1.),.62))*.72;cone=max(cone,p.y-h);
+ float l1=length((p-vec3(.27*g+.02,.13*g,.05))*vec3(1,1.05,1))-.25*g;
+ float l2=length((p-vec3(-.24*g,.06*g,-.1))*vec3(1,1.2,1))-.23*g;
+ if(g>.01)d=smin(d,smin(cone,min(l1,l2),.1),.1);
+ if(t<=0.)d=1.;
+ if(d>.35){puff=0.;return d-.14;}
+ vec3 f=p+vec3(0,T*.075,0);
+ f+=.035*sin(f.yzx*7.+T*.25);
+ float a=n(f*.52),b=n(f*1.05+.31),c=n(f*2.2+.7);
+ puff=a*.36+b*.42+c*.22;
+ return d+.245-a*.22-b*.15-c*.065;
+}
+vec2 cone(vec3 o,vec3 d,float a){
+ float r=a+B*o.y,k=B*d.y;float qa=dot(d.xz,d.xz)-k*k,qb=dot(o.xz,d.xz)-r*k,qc=dot(o.xz,o.xz)-r*r,h=qb*qb-qa*qc;
+ if(h<0.)return vec2(1,-1);h=sqrt(h);return vec2(-qb-h,-qb+h)/qa;}
+vec3 RL(vec3 v){float c=cos(Y),k=sin(Y);v.xz=mat2(c,-k,k,c)*v.xz;return normalize(v);}
+void over(inout vec4 c,vec3 k,float a){c+=(1.-c.a)*vec4(k*a,a);}
+void wall(inout vec4 c,vec3 p,vec3 d,float s){
+ if(p.y<0.||p.y>H)return;
+ vec3 m=normalize(vec3(p.x,-B*length(p.xz),p.z));float v=abs(dot(m,d)),e=pow(1.-v,3.);
+ float an=atan(p.x,p.z);
+ over(c,vec3(.30,.30,.28),e*.42*s);
+  vec2 lo_=mat2(cos(Y),sin(Y),-sin(Y),cos(Y))*p.xz;float an0=an;an=atan(lo_.x,lo_.y);
+ float hl=smoothstep(.045,.0,abs(an+.98))*.55+smoothstep(.02,.0,abs(an+.8))*.3+smoothstep(.03,.0,abs(an-1.12))*.4;
+ over(c,vec3(1),hl*s*smoothstep(0.,.2,p.y)*smoothstep(H,H-.15,p.y));an=an0;
+ over(c,vec3(1),smoothstep(.022,.004,H-p.y)*.75*s);over(c,vec3(.25),smoothstep(.012,.0,abs(H-p.y-.03))*.22*s);
+ over(c,vec3(.95),smoothstep(.05,.0,p.y)*.45*s);
+ if(p.y>W+.03){vec3 u=vec3(an*.9,p.y*1.25,s*.37);float w=n(u*1.7)*.55+n(u*3.9)*.45,w2=n((u+vec3(.006,.012,0))*1.7)*.55+n((u+vec3(.006,.012,0))*3.9)*.45;
+  float dr=smoothstep(.885,.92,w)*step(M,.5);over(c,vec3(clamp(.62+(w-w2)*7.,.25,1.)),dr*.42*s);}
+}
+vec4 trace(vec3 o,vec3 d,out bool hit){
+ vec4 c=vec4(0);vec2 g=cone(o,d,A);hit=false;
+ vec3 p0=o+d*g.x,p1=o+d*g.y;bool ok=g.y>g.x;
+ if(ok&&min(p0.y,p1.y)<H&&max(p0.y,p1.y)>0.&&(p0.y>=0.||p1.y>=0.)){hit=true;wall(c,p0,d,1.);}
+ // Strahl
+ float ld=length(d.xz),off=(o.x*d.z-o.z*d.x)/ld;float ts=-dot(o.xz,d.xz)/dot(d.xz,d.xz);float sy=o.y+d.y*ts;
+ float tip=2.6-max(T,0.)*3.,end=T>STOP?2.6-(T-STOP)*3.:9.;
+ float sr=.021+.004*sin(sy*9.-T*14.);
+ if(T>0.&&sy>max(W-.01,tip)&&sy<end){float x=off/sr;float aa=smoothstep(1.,.8,abs(x));
+  over(c,mix(vec3(.04,.15,.01),vec3(.33,.55,.09),smoothstep(-.9,.5,-x)*smoothstep(1.,.4,abs(x+.25))),aa);if(aa>.5&&!hit)hit=true;}
+ if(!ok)return c;
+ vec2 i=cone(o,d,A-.022);
+ // Wasseroberfläche
+ float tw=(W-o.y)/d.y;vec3 pw=o+d*tw;float rw=length(pw.xz),RW=A-.022+B*W;
+ float in0=max(i.x,0.),in1=i.y;
+ bool sf=tw>0.&&rw<RW;
+ if(sf){float e=smoothstep(.05,.0,RW-rw);
+  float gr=smoothstep(.55,1.3,T)*(1.-.5*smoothstep(STOP,STOP+4.,T));float sp=.07+.2*(1.-exp(-max(T-.6,0.)*.4));
+  float k=smoothstep(sp+.05,sp-.06,rw+.12*n(vec3(pw.xz*1.3,T*.02))-.06)*gr;
+  over(c,vec3(.36,.58,.12),k*.8);over(c,vec3(.93,.94,.9),.16+e*.5);}
+ if(d.y<0.)in0=max(in0,tw);else in1=min(in1,tw);
+ float tb=(.045-o.y)/d.y;if(d.y<0.)in1=min(in1,tb);else in0=max(in0,tb);
+ if(in1>in0&&i.y>i.x){
+  over(c,vec3(.80,.81,.78),.10);
+  float t=in0+.012*fract(sin(dot(gl_FragCoord.xy,vec2(12.9,78.2)))*43758.5);vec3 L=RL(vec3(-.55,.75,.5));float pf;
+  for(int s=0;s<84;s++){if(t>in1||c.a>.97)break;vec3 p=o+d*t;float q=map(p,pf);float st=clamp(q*.55,.010,.09);
+   if(q<.025){vec2 e=vec2(.022,0);float z;vec3 nn=normalize(vec3(map(p+e.xyy,z),map(p+e.yxy,z),map(p+e.yyx,z))-q+1e-5);
+    float li=clamp(.42+.58*dot(nn,L),0.,1.),ao=smoothstep(.54,.92,pf);float up=.62+.45*smoothstep(0.,.6,p.y);
+    vec3 k=mix(vec3(.012,.075,.002),vec3(.37,.62,.07),li*(.06+.94*ao)*up);k+=vec3(.16,.17,.03)*pow(li,5.)*ao;
+    k=mix(k,vec3(.34,.55,.08),smoothstep(-.005,.025,q)*.35);
+    over(c,k,1.-exp(-smoothstep(.03,-.03,q)*44.*st));}
+   t+=st;}
+  // Nach dem Eingießen färbt sich das Wasser leicht
+  over(c,vec3(.50,.66,.25),.30*smoothstep(3.,14.,T)*smoothstep(0.,.5,in1-in0));
+ }
+ wall(c,p1,d,.55);return c;
+}
+// Matcha Latte im Becher: deckende Milch, das Grün sinkt in Schlieren ab
+vec3 lcol(vec3 p,float g){
+ float an=atan(p.x,p.z);vec3 u=vec3(sin(an)*.55,p.y*.55+T*.035,cos(an)*.55);
+ u+=.05*sin(u.zxy*8.+T*.3);
+ float w=n(u*.75)*.5+n(u*1.7+.4)*.32+n(u*3.7+.1)*.18;
+ float yb=W-(.52*g)*(.55+.45*g);
+ float k=smoothstep(-.20,.20,p.y-yb+(w-.62)*.62*smoothstep(0.,.3,g));k*=smoothstep(0.,.05,g);
+ vec3 milk=vec3(.955,.94,.895)*(.93+.07*w),gr=mix(vec3(.50,.68,.22),vec3(.21,.46,.07),smoothstep(.25,1.,k));
+ return mix(milk,gr*(.88+.2*w),smoothstep(.0,.55,k));}
+vec4 latte(vec3 o,vec3 d,out bool hit){
+ vec4 c=vec4(0);hit=false;vec2 g=cone(o,d,A);float gr=1.-exp(-max(T-.6,0.)*.42);
+ vec3 p0=o+d*g.x,p1=o+d*g.y;bool ok=g.y>g.x;
+ // Gerollter Rand
+ float tr=(H-o.y)/d.y;
+ if(ok&&min(p0.y,p1.y)<H&&max(p0.y,p1.y)>0.&&(p0.y>=0.||p1.y>=0.)){hit=true;
+  wall(c,p0,d,.9);
+  if(p0.y>0.&&p0.y<H){float ri=0.;for(int i=0;i<3;i++){float y=.2+.13*float(i);ri+=smoothstep(.012,0.,abs(p0.y-y))-.8*smoothstep(.012,0.,abs(p0.y-y+.018));}
+   over(c,vec3(step(0.,ri)),abs(ri)*.16);
+   float b=H-p0.y;over(c,vec3(.97),smoothstep(.075,.06,b)*.5);over(c,vec3(.35),smoothstep(.012,0.,abs(b-.08))*.3);}
+ }
+ float ts=-dot(o.xz,d.xz)/dot(d.xz,d.xz),off=(o.x*d.z-o.z*d.x)/length(d.xz),sy=o.y+d.y*ts;
+ float tip=2.6-T*3.,end=T>STOP?2.6-(T-STOP)*3.:9.,sr=.024+.004*sin(sy*9.-T*14.);
+ if(T>0.&&sy>max(W-.01,tip)&&sy<end){float x=off/sr,aa=smoothstep(1.,.8,abs(x));over(c,mix(vec3(.05,.17,.01),vec3(.36,.58,.10),smoothstep(1.,.2,abs(x+.25))),aa);if(aa>.5)hit=true;}
+ if(!ok)return c;
+ float a=A-.02,tw=(W-o.y)/d.y;vec3 pw=o+d*tw;float rw=length(pw.xz),RW=a+B*W;vec2 i=cone(o,d,a);
+ if(tw>0.&&rw<RW&&d.y<0.&&(o+d*i.x).y>W){
+  float an=atan(pw.x,pw.z)+rw*5.-T*.35,w=n(vec3(cos(an),sin(an),T*.05)*rw*1.1)*.6+n(vec3(pw.xz*2.3,T*.03))*.4;
+  float k=smoothstep(rw-.12,rw+.12,gr*1.25*RW+(w-.6)*.5*gr)*step(.001,gr);
+  vec3 q=mix(vec3(.96,.945,.90),mix(vec3(.20,.42,.06),vec3(.55,.74,.27),smoothstep(.55,.95,w)),k);
+  float rp=T<STOP&&T>.6?sin(rw*52.-T*13.)*exp(-rw*7.)*.10:0.;
+  q*=.92+rp;q=mix(q,vec3(.9,.95,.78),smoothstep(.035,.0,RW-rw)*.45);over(c,q,1.);
+ }else if(i.y>i.x){vec3 p=o+d*i.x;
+  if(p.y<W&&p.y>.03){vec3 m=normalize(vec3(p.x,-B*length(p.xz),p.z));float l=clamp(dot(m,RL(vec3(-.6,.45,.75))),0.,1.);
+   vec3 q=lcol(p,gr)*(.60+.46*l);q*=1.-.25*smoothstep(.16,.03,p.y);over(c,q,1.);}
+ }
+ wall(c,p1,d,.5);return c;}
+// Cloud Matcha: Eis, Kokoswasser, dicke Matcha-Creme, Pulver
+float bx(vec3 p,float s){vec3 q=abs(p)-s+.035;return length(max(q,0.))+min(max(q.x,max(q.y,q.z)),0.)-.035;}
+float ice(vec3 p,float w){float r=9.;for(int i=0;i<4;i++){float f=float(i),t0=.05+f*.33,k=clamp((T-t0)/.42,0.,1.);if(T<t0)continue;
+  float st=i<2?.21+.02*f:.56+.04*(f-2.),fl=w-(i<2?.70-.05*f:.27-.03*(f-2.));float y=max(st,fl)+2.2*(1.-k*k)+.05*exp(-max(T-t0-.42,0.)*6.)*abs(sin((T-t0)*13.))+.012*sin(T*1.3+f*2.)*step(st,fl);
+  vec3 c=p-vec3(i%2==0?-.17:.17,y,(i==0||i==3)?.10:-.10);float a=f*1.3+.4+.05*sin(T*.8+f)+(1.-k)*3.,b=.35*sin(f*2.7+1.)+(1.-k)*2.;
+  c.xz=mat2(cos(a),-sin(a),sin(a),cos(a))*c.xz;c.xy=mat2(cos(b),-sin(b),sin(b),cos(b))*c.xy;r=min(r,bx(c,.155));}
+ return r-.012*n(p*1.3);}
+vec4 cloud(vec3 o,vec3 d,out bool hit){
+ vec4 c=vec4(0);hit=false;vec2 g=cone(o,d,A);bool ok=g.y>g.x;vec3 L=RL(vec3(-.55,.7,.5));
+ float cw=1.04,w=.06+(cw-.06)*smoothstep(1.7,3.9,T);float cr=clamp((T-4.35)/3.1,0.,1.);cr=cr*(2.-cr);float top=cw+.60*cr;float du=smoothstep(8.1,10.3,T);
+ bool wa=T>1.65,cm=T>4.35;
+ // fallendes Pulver
+ if(T>7.7&&T<11.2)for(int j=0;j<5;j++){float z=.45-.2*float(j),t=(z-o.z)/d.z;vec3 p=o+d*t;if(p.y>top&&abs(p.x)<.7){vec2 q=vec2(p.x,p.y+T*1.15+float(j)*3.7)*34.,i=floor(q),f=fract(q)-.5;float h=fract(sin(dot(i,vec2(12.9,78.2))+float(j)*7.)*43758.5),h2=fract(h*91.7);
+   float am=smoothstep(7.7,8.3,T-(2.6-p.y)*.5)*smoothstep(10.9,10.2,T)*smoothstep(.66,.45,abs(p.x));if(h<.24*am){float s=smoothstep(.10+.2*h2,.03,length(f-vec2(h2-.5,fract(h2*37.)-.5)*.5));over(c,vec3(.24,.40,.05),s*.85);if(s>.4)hit=true;}}}
+ vec3 p0=o+d*g.x,p1=o+d*g.y;
+ if(ok&&min(p0.y,p1.y)<H&&max(p0.y,p1.y)>0.&&(p0.y>=0.||p1.y>=0.)){hit=true;wall(c,p0,d,.9);}
+ // Strahlen
+ float ts=-dot(o.xz,d.xz)/dot(d.xz,d.xz),off=(o.x*d.z-o.z*d.x)/length(d.xz),sy=o.y+d.y*ts;
+ if(wa&&T<4.2){float x0=off-.10-.03*sin(sy*7.-T*9.),sr=.045+.012*sin(sy*15.-T*20.),tip=2.9-(T-1.65)*4.5,en=T>3.8?2.9-(T-3.8)*6.:9.;if(sy>max(w,tip)&&sy<en){float x=x0/sr,a=smoothstep(1.,.85,abs(x));over(c,mix(vec3(.62,.64,.62),vec3(1),smoothstep(.35,.0,abs(x+.4))),a*(.28+.5*pow(abs(x),3.)+.5*smoothstep(.3,.0,abs(x+.4))));if(a>.5)hit=true;}}
+ float en=T>7.1?2.9-(T-7.1)*2.6:9.,tip=2.9-(T-4.1)*4.;
+ if(T>4.1&&sy>max(cm?top-.02:w,tip)&&sy<en){float sr=.052+.075*pow(clamp((sy-top)/1.1,0.,1.),1.6)+.03*exp(-max(sy-top,0.)*16.);sr*=1.-.5*smoothstep(7.1,7.8,T);float x=(off-.018*sin(sy*5.+T*3.))/sr,a=smoothstep(1.,.93,abs(x));if(a>0.){vec3 nn=normalize(vec3(x,0.15,sqrt(max(1.-x*x,0.))));float l=clamp(dot(nn,L),0.,1.);over(c,mix(vec3(.20,.34,.07),vec3(.62,.80,.33),l)+vec3(.35)*smoothstep(.09,.0,abs(x+.42)),a);if(a>.5)hit=true;}}
+ if(!ok)return c;
+ float ai=A-.024;vec2 i=cone(o,d,ai);if(i.y<=i.x)return c;
+ float sf=cm?top:w,tw=(sf-o.y)/d.y;vec3 pw=o+d*tw;float rw=length(pw.xz),RW=ai+B*sf;bool ab=d.y<0.&&(o+d*i.x).y>sf;
+ if(!(wa||cm)||!ab||rw>=RW){}
+ else if(cm){ // Oberseite der Creme
+  float sp=RW*smoothstep(0.,.55,cr)*1.02;float an=atan(pw.x,pw.z);
+  if(rw<sp){float act=1.-smoothstep(7.2,9.,T);vec2 q=pw.xz-.02*vec2(sin(T*2.),cos(T*1.7));float r=length(q);
+   float ph=r*44.+1.6*sin(an*2.+T*.8+r*7.)-T*5.5*act;float am=(.55*act+.10)*exp(-r*3.2);
+   vec2 dr=normalize(q+1e-4);float sl=cos(ph)*am+ (n(vec3(pw.xz*1.1,T*.03))-.6)*.3;
+   vec3 nn=normalize(vec3(-dr.x*sl,1.,-dr.y*sl));float l=clamp(dot(nn,L),0.,1.),s=pow(clamp(dot(reflect(d,nn),L),0.,1.),22.);
+   vec3 k=mix(vec3(.26,.41,.09),vec3(.60,.78,.31),smoothstep(.35,.98,l))+s*.35*(1.-du);
+   vec2 hq=floor(pw.xz*95.);float gr=fract(sin(dot(hq,vec2(12.9898,78.233)))*43758.5)*.55+n(vec3(pw.x*2.3+pw.z*.7,pw.z*2.3-pw.x*.7,.3))*.45,cv=smoothstep(1.05-1.25*du,1.2-1.25*du,gr*.7+.25);
+   k=mix(k,mix(vec3(.20,.37,.02),vec3(.46,.68,.10),smoothstep(.35,.95,gr)),cv);
+   k*=mix(.62,1.,smoothstep(0.,.1,RW-rw));over(c,k,1.);}
+  else over(c,vec3(.9),.2);}
+ else {float e=smoothstep(.05,.0,RW-rw);float rp=sin(rw*40.-T*15.)*exp(-rw*3.)*step(T,4.1);over(c,vec3(.93+rp*.07),.16+e*.45+.12*max(rp,0.));}
+ if(c.a<.97){
+  float a0=max(i.x,0.),a1=i.y,tH=(H-o.y)/d.y;if(d.y<0.)a0=max(a0,tH);else a1=min(a1,tH);if(a0>=a1){wall(c,p1,d,.5);return c;}if(ab&&(wa||cm))a0=max(a0,rw<RW?tw:a0);float tb=(.05-o.y)/d.y;if(d.y<0.)a1=min(a1,tb);else a0=max(a0,tb);
+  // Creme an der Glaswand mit wolkigem Unterrand
+  vec3 p=o+d*a0;
+  if(cm&&p.y<=top+.002){float an=atan(p.x,p.z);vec3 u=vec3(sin(an)*.5,p.y*.5-T*.012,cos(an)*.5);float nz=n(u*.9)*.6+n(u*2.1+.3)*.4;float rch=smoothstep(0.,.35,cr);float yb=cw-.13*rch*(1.+.3*cr)+(.62-nz)*.34*rch+(1.-rch)*.05;
+   vec3 m=normalize(vec3(p.x,-B*length(p.xz),p.z));float l=clamp(dot(m,RL(vec3(-.65,.4,.75))),0.,1.);
+   float al=smoothstep(-.012,.03,p.y-yb),ha=smoothstep(-.20,.02,p.y-yb+.05*nz)*.5;
+   over(c,vec3(.80,.88,.66),ha*(1.-al));over(c,mix(vec3(.27,.46,.05),vec3(.60,.82,.24),l)*(.93+.1*nz),al);}
+  if(a1>a0&&c.a<.98){float t=a0;for(int s=0;s<44;s++){if(t>a1)break;vec3 q=o+d*t;float r=ice(q,w);if(r<.004){vec2 e=vec2(.012,0);vec3 nn=normalize(vec3(ice(q+e.xyy,w),ice(q+e.yxy,w),ice(q+e.yyx,w))-r+1e-5);
+     float f=pow(1.-abs(dot(nn,d)),2.),l=clamp(dot(nn,L),0.,1.),s2=pow(clamp(dot(reflect(d,nn),L),0.,1.),24.);float cl=n(q*1.8);
+     float under=q.y<w?.72:1.;over(c,mix(vec3(.55,.60,.63),vec3(1),l*.8+.2*cl),(.50+.40*f+.12*cl)*mix(1.,under,.4));over(c,vec3(1),s2*.8);t+=.30;break;}
+    t+=max(r*.85,.012);}
+   if(wa){float ln=0.;vec3 q=o+d*a1;float lo=clamp((min(w,p.y)-.05)/1.,0.,1.);if(p.y<w||ab)over(c,mix(vec3(.97,.97,.90),vec3(.80,.82,.74),smoothstep(.35,.0,p.y)),.34);
+    if(cm)over(c,vec3(.88,.92,.78),.42*smoothstep(.55,1.,p.y)*smoothstep(0.,.4,cr));}}}
+ wall(c,p1,d,.5);return c;}
+// Cocktails: 3 Schale, 4 hohes Glas, 5 Tumbler
+float sph(vec3 o,vec3 d,vec3 c,float r){vec3 q=o-c;float b=dot(q,d),h=b*b-dot(q,q)+r*r;return h<0.?-1.:-b-sqrt(h);}
+vec4 cock(vec3 o,vec3 d,out bool hit){
+ vec4 c=vec4(0);hit=false;float lo=M<3.5?.82:.05,fu=M<3.5?1.39:M<4.5?1.50:.80;float w=lo+(fu-lo)*smoothstep(1.5,4.2,T);float ga=clamp((T-4.2)/.5,0.,1.);float gy=1.6*(1.-ga*ga)+.06*exp(-max(T-4.7,0.)*6.)*abs(sin((T-4.7)*12.));
+ vec3 L=RL(vec3(-.55,.7,.5));
+ vec3 ct=M<3.5?vec3(1.,.66,.07):M<4.5?vec3(.98,.10,.09):vec3(1.,.97,.93),cb=M<3.5?vec3(.96,.26,.03):M<4.5?vec3(.50,.0,.06):vec3(.90,.78,.74);float ab_=M<3.5?7.:M<4.5?3.2:9.;
+ vec2 g=cone(o,d,A);bool ok=g.y>g.x;vec3 p0=o+d*g.x,p1=o+d*g.y;float yb=M<3.5?.78:0.;
+ if(max(p0.y,p1.y)<yb||min(p0.y,p1.y)>H)ok=false;
+ float ts=-dot(o.xz,d.xz)/dot(d.xz,d.xz),off=(o.x*d.z-o.z*d.x)/length(d.xz),sy=o.y+d.y*ts;
+ if(ok){hit=true;if(p0.y>yb){wall(c,p0,d,1.);vec3 m=normalize(vec3(p0.x,-B*length(p0.xz),p0.z));over(c,vec3(1.,.93,.86),pow(1.-abs(dot(m,d)),2.5)*.55*step(p0.y,H));}}
+ // Garnitur
+ if(ga>0.){
+  if(M>3.5&&M<4.5){vec3 cc=vec3(.33,H+.05+gy,.12),nn=normalize(vec3(.30,.15,1.));vec3 o2=o,d2=d;float cy=cos(-Y),s_=sin(-Y);float t=dot(cc-o,nn)/dot(d,nn);vec3 q=o+d*t-cc;float r=length(q);if(r<.25){float a=atan(q.y,q.x);float seg=smoothstep(.02,.08,abs(sin(a*4.))*r/.25);vec3 k=mix(vec3(1.,.86,.55),mix(vec3(1.,.48,.03),vec3(1.,.62,.12),n(q*3.)),seg*smoothstep(.215,.195,r));k=mix(k,vec3(1.,.40,.0),smoothstep(.222,.232,r));over(c,k,smoothstep(.25,.243,r));hit=true;}}
+  if(M>4.5){float bt=99.;vec3 bc;for(int i=0;i<4;i++){float f=float(i);vec3 cc=i<3?vec3(-.20+.17*f,w+.035+gy,.14-.13*mod(f,2.)):vec3(-.12,w+.15+gy,.06);float t=sph(o,d,cc,.095);if(t>0.&&t<bt){bt=t;bc=cc;}}
+   float rx=off-.20-(sy-w)*.22,ry_=sy-w-gy;if(ry_>-.05&&ry_<.78){float wd=.115*smoothstep(.80,.55,ry_)*smoothstep(-.08,.12,ry_);float ax=abs(rx);float nd=abs(fract((ry_-ax*.75)*15.)-.5);float a=max(smoothstep(.013,.008,ax),smoothstep(.27,.19,nd)*step(ax,wd));over(c,mix(vec3(.13,.32,.14),vec3(.36,.60,.30),smoothstep(.05,-.05,rx)*.7+.3*fract(ry_*15.)),bt>50.?a:0.);if(a>.5)hit=true;}
+   if(bt<50.){vec3 nn=normalize(o+d*bt-bc);float l=clamp(dot(nn,L)*.6+.4,0.,1.);over(c,mix(vec3(.25,.0,.02),vec3(.92,.03,.09),l)+pow(clamp(dot(reflect(d,nn),L),0.,1.),30.)*.8,1.);hit=true;}}
+ }
+ float tip=2.9-(T-1.3)*4.5,en=T>4.?2.9-(T-4.)*5.:9.;if(T>1.3&&sy>max(w,tip)&&sy<en){float x=(off-.012*sin(sy*8.-T*6.))/.028,a=smoothstep(1.,.8,abs(x));over(c,ct+.35*smoothstep(.35,.0,abs(x+.35)),a*.95);if(a>.5)hit=true;}
+ if(ok){float ai=A-.024;vec2 i=cone(o,d,ai);float tw=(w-o.y)/d.y,tH=(H-o.y)/d.y,tb=(lo-o.y)/d.y;
+  float a0=max(i.x,0.),a1=i.y;if(d.y<0.){a0=max(a0,tH);a1=min(a1,tb);}else{a0=max(a0,tb);a1=min(a1,tH);}
+  if(a1>a0&&i.y>i.x){
+   vec3 pw=o+d*tw;float rw=length(pw.xz),RW=ai+B*w;bool top=d.y<0.&&(o+d*a0).y>w&&rw<RW;
+   float s=M<4.5?.80:.95,th=-1.;vec3 nn;
+   if(M>3.5){float t=a0;for(int k=0;k<48;k++){if(t>a1)break;vec3 q=(o+d*t)/s;float r=ice(q,w/s)*s;if(r<.004){vec2 e=vec2(.012,0);nn=normalize(vec3(ice(q+e.xyy,w/s),ice(q+e.yxy,w/s),ice(q+e.yyx,w/s))-r/s+1e-5);th=t;break;}t+=max(r*.85,.012);}}
+   float l0=top?tw:(o+d*a0).y<w?a0:99.;
+   if(th>0.&&th<l0){float l=clamp(dot(nn,L),0.,1.);over(c,mix(vec3(.62,.60,.62),vec3(1),l),.55+.3*pow(1.-abs(dot(nn,d)),2.));}
+   if(T>1.5&&l0<a1){
+    if(top){float e=smoothstep(.045,.0,RW-rw);over(c,mix(ct,vec3(1),.35),.45+.4*e);
+     if(M<3.5&&ga>0.){vec2 q=pw.xz-vec2(-.05,.05);float r=length(q)/(.21*(.6+.4*ga));if(r<1.){float a=atan(q.y,q.x),sd=smoothstep(.30,.2,length(vec2(fract(a*1.43+floor(r*3.)*.5)-.5,(fract(r*3.)-.5)*1.1)))*step(r,.72);vec3 k=mix(vec3(1.,.74,.05),vec3(1.,.90,.35),n(pw*2.));k=mix(k,vec3(.10,.05,.05),sd);k=mix(k,vec3(1.,.93,.82),smoothstep(.74,.78,r));k=mix(k,vec3(.42,.04,.20),smoothstep(.86,.90,r));over(c,k,ga*smoothstep(1.,.96,r));}}}
+    vec3 pe=o+d*l0;vec3 m=normalize(vec3(pe.x,-B*length(pe.xz),pe.z));float li=.80+.28*clamp(dot(m,RL(vec3(-.6,.4,.8))),0.,1.);
+    vec3 q=mix(cb,ct,smoothstep(lo-.1,fu,(o+d*l0).y))*li;
+    if(M>4.5){float a=atan(pe.x,pe.z)*3.4;float u=abs(fract(a+pe.y*4.)-.5),v=abs(fract(a-pe.y*4.)-.5);q*=1.-.16*smoothstep(.07,.0,min(u,v))*step(.1,pe.y);}
+    float e1=th>l0?th:a1;over(c,q,1.-exp(-(e1-l0)*ab_));
+    if(th>l0){float l=clamp(dot(nn,L),0.,1.);over(c,mix(q,vec3(1),.35+.4*l),.6);over(c,q,1.-exp(-(a1-th)*ab_));}
+    if(M>3.5&&M<4.5){for(int k=0;k<7;k++){float f=float(k);float y=fract(T*.22+f*.37)*(w-.1)+.05;vec2 q2=vec2(off-.24*sin(f*2.4),sy-y);c.rgb+=smoothstep(.014,.006,length(q2))*.35;}}
+   }}
+  wall(c,p1,d,.5);
+ }
+ if(M<3.5){float r=.021+.05*smoothstep(.66,.80,sy)+.06*smoothstep(.10,.0,sy);if(sy>.02&&sy<.80&&abs(off)<r){float x=off/r;over(c,vec3(1.,.95,.9),.16+.6*pow(abs(x),3.)+.6*smoothstep(.2,.0,abs(x+.45)));hit=true;}
+  float t=(.02-o.y)/d.y;if(t>0.){float l=length((o+d*t).xz);if(l<.42){over(c,vec3(1.,.94,.88),.14+.6*smoothstep(.03,.0,abs(l-.405)));hit=true;}}}
+ return c;}
+// Cappuccino mit Leo-Muster in einer runden Glastasse
+float hs(vec2 p){return fract(sin(dot(p,vec2(12.9898,78.233)))*43758.5453);}
+float hnd(vec3 p){p-=vec3(.93,.60,0);p.y*=.92;return length(vec2(length(p.xy)-.23,p.z))-.052;}
+float leoP(vec2 p,out float inn){
+ p*=3.9;p+=.16*vec2(n(vec3(p*.16,.2)),n(vec3(p*.16,.7)));vec2 c=floor(p);float a=0.;inn=0.;
+ for(int j=-1;j<2;j++)for(int i=-1;i<2;i++){vec2 g=c+vec2(i,j);float h=hs(g),h2=hs(g+7.3),h3=hs(g+3.1);
+  vec2 q=p-g-.5-.34*(vec2(h,h2)-.5);float t=h*6.28;q=mat2(cos(t),-sin(t),sin(t),cos(t))*q;q.x*=1.+.35*h2;
+  float an=atan(q.y,q.x),r=length(q)+.055*sin(an*3.+h2*6.)+.03*sin(an*5.+h*9.);float on=smoothstep(5.1+h3*2.6,5.6+h3*2.6,T);
+  float gr=.05*(hs(floor(p*26.))-.5);float s;
+  if(h2>.24){float gap=smoothstep(-.80,-.45,cos(an*(h>.5?2.:3.)+h3*6.));s=smoothstep(.135,.09,abs(r-.29)+gr)*gap;inn=max(inn,smoothstep(.27,.2,r)*on);}
+  else s=smoothstep(.17,.12,r+gr);
+  a=max(a,s*on);}
+ return a;}
+vec4 leo(vec3 o,vec3 d,out bool hit){
+ vec4 c=vec4(0);hit=false;const vec3 C=vec3(0,.80,0);const float R=.82,Q=1.02;
+ float e1=smoothstep(.5,2.1,T),mk=smoothstep(2.5,4.7,T),w=.10+.26*e1+.55*mk;vec3 L=RL(vec3(-.5,.8,.35));
+ // Kakao rieselt
+ if(T>4.7&&T<8.6)for(int j=0;j<4;j++){float z=.45-.3*float(j);vec3 zz=vec3(sin(Y),0,cos(Y));zz=RL(vec3(0,0,1));float t=(z-dot(o,zz))/dot(d,zz);vec3 p=o+d*t;float px=dot(p,RL(vec3(1,0,0)));
+  if(p.y>w+.02&&abs(px)<.7){vec2 q=vec2(px,p.y+T*1.3+float(j)*3.7)*30.,i=floor(q),f=fract(q)-.5;float h=hs(i+float(j)*5.),h2=fract(h*91.7);if(h<.20*smoothstep(4.7,5.2,T)*smoothstep(8.6,7.7,T)*smoothstep(.7,.45,abs(px)))over(c,vec3(.20,.075,.03),smoothstep(.09+.18*h2,.03,length(f-vec2(h2-.5)*.5))*.9);}}
+ // Henkel
+ float th=-1.,t=4.5;for(int s=0;s<40;s++){float r=hnd(o+d*t);if(r<.002){th=t;break;}t+=r;if(t>9.5)break;}
+ vec3 oc=o-C;float b=dot(oc,d),h=b*b-dot(oc,oc)+R*R;float t0=1e3,t1=-1.;if(h>0.){h=sqrt(h);t0=-b-h;t1=-b+h;}
+ vec4 hc=vec4(0);if(th>0.){vec2 e=vec2(.004,0);vec3 q=o+d*th;vec3 m=normalize(vec3(hnd(q+e.xyy),hnd(q+e.yxy),hnd(q+e.yyx))-hnd(q));float f=pow(1.-abs(dot(m,d)),2.);
+  hc=vec4(mix(vec3(.93,.50,.16),vec3(1.,.93,.82),clamp(f+.5*max(dot(m,L),0.),0.,1.)),.38+.5*f);float s=pow(max(dot(reflect(d,m),L),0.),30.);hc.rgb+=s;hc.a=min(1.,hc.a+s);if(length((q-C))<R-.01)hc.a=0.;hit=true;}
+ bool front=hc.a>0.&&dot(o+d*th,d)<dot(C,d);if(front)over(c,hc.rgb,hc.a);
+ // Strahl: erst Espresso, dann Milch
+ float ts=-dot(o.xz,d.xz)/dot(d.xz,d.xz),off=(o.x*d.z-o.z*d.x)/length(d.xz),sy=o.y+d.y*ts;
+ bool es=T<2.3;float s0=es?.2:2.3,s1=es?1.9:4.5;float tip=3.6-(T-s0)*6.,en=T>s1?3.6-(T-s1)*9.:9.;
+ if(T>s0&&sy>max(w-.02,tip)&&sy<en){float x=(off-.01*sin(sy*8.-T*7.))/(es?.022:.034+.012*max(sy-w,0.)),a=smoothstep(1.,.82,abs(x));over(c,(es?vec3(.20,.07,.02):vec3(.98,.94,.87))*(.75+.4*smoothstep(1.,-.3,x))+(es?.4:.1)*smoothstep(.25,.0,abs(x+.4)),a);if(a>.5)hit=true;}
+ if(t1>0.){vec3 p0=o+d*t0;float tH=(Q-o.y)/d.y,a0=1e3;vec3 pH=o+d*tH;bool in_=false,fr=false;
+  if(p0.y<=Q){if(p0.y>.04){a0=t0;in_=true;fr=true;}}else if(tH<t1&&tH>0.){a0=tH;in_=true;}
+  if(in_){hit=true;
+   if(fr){vec3 m=(p0-C)/R;float f=pow(1.-abs(dot(m,d)),3.);over(c,vec3(.96,.62,.26),.10+.25*f);over(c,vec3(1),f*.4+smoothstep(.035,.008,Q-p0.y)*.65+pow(max(dot(reflect(d,m),L),0.),60.)*.9+.35*smoothstep(.05,.02,abs(dot(m,RL(vec3(-.75,.1,.6)))-.93)));}
+   vec3 pa=o+d*a0;float tw=(w-o.y)/d.y;vec3 pw=o+d*tw;float rw=length(pw.xz),RW=sqrt(max(R*R-(w-C.y)*(w-C.y),0.))-.003;
+   if(T>.45&&pa.y>w&&rw<RW){ // Oberfläche
+    float sw=n(vec3(pw.xz*.9+.05*sin(pw.zx*9.+T*(1.-smoothstep(4.5,5.5,T))),.4)),fi=n(vec3(pw.xz*5.,.2));float rr=rw/RW;
+    vec3 cre=mix(vec3(.25,.09,.025),vec3(.60,.30,.10),sw);vec3 fo=mix(vec3(.90,.70,.46),vec3(.99,.90,.74),smoothstep(.25,.9,sw)*.6+.4*smoothstep(.95,.5,rr));fo=mix(fo,vec3(.60,.29,.09),smoothstep(.86,1.,rr)*.85);fo*=.94+.07*fi;
+    float blob=smoothstep(rr-.25,rr+.1,mk*1.35-.25+(sw-.6)*.5);vec3 q=mix(cre,fo,blob);
+    float inn=0.,lp=T>5.?leoP(pw.xz,inn):0.;float ed=smoothstep(1.,.90,rr);q=mix(q,vec3(.70,.38,.15),inn*.55*ed);q=mix(q,mix(vec3(.13,.045,.018),vec3(.27,.105,.04),hs(floor(pw.xz*120.))),lp*ed);
+    float e=.012;vec3 m=normalize(vec3((sw-n(vec3((pw.xz+vec2(e,0))*.9,.4)))*3.,1.,(sw-n(vec3((pw.xz+vec2(0,e))*.9,.4)))*3.));float gl=pow(max(dot(reflect(d,m),L),0.),14.);
+    q*=.80+.24*max(dot(m,L),0.);q+=gl*.12*(1.-lp);q*=mix(1.,.80,smoothstep(.12,.0,RW-rw)*smoothstep(-.6,.7,dot(normalize(pw.xz+1e-4),L.xz)*-1.));over(c,q,1.);
+   }else if(T>.45&&pa.y<=w&&fr){ // Schichten durch das Glas
+    float an=atan(pa.x,pa.z),nz=n(vec3(sin(an)*.7,pa.y*.8,cos(an)*.7)+T*.01);float y=pa.y+(nz-.6)*.12;
+    vec3 q=mix(vec3(.16,.055,.02),mix(vec3(.34,.15,.055),vec3(.76,.48,.25),smoothstep(.12,.72,y)),mk);q=mix(q,vec3(.99,.92,.80),smoothstep(w-.20,w-.14,y)*mk);
+    vec3 m=(pa-C)/R;q*=.62+.48*max(dot(m,RL(vec3(-.5,.35,.8))),0.);over(c,q,.97);
+   }else{vec3 p1=o+d*t1;vec3 m=(p1-C)/R;float f=pow(1.-abs(dot(m,d)),2.);if(p1.y<=Q){over(c,vec3(.96,.62,.26),.10+.2*f);over(c,vec3(1),smoothstep(.03,.006,Q-p1.y)*.6+f*.2);}}
+  }}
+ if(!front)over(c,hc.rgb,hc.a);
+ // Untertasse
+ float tp=(.035-o.y)/d.y;vec3 p=o+d*tp;float r=length(p.xz);
+ if(r<1.10){hit=true;float sl=smoothstep(.60,.70,r)*smoothstep(1.02,.80,r)-1.2*smoothstep(1.02,1.09,r);vec3 m=normalize(vec3(-p.x*sl*.5/r,1.,-p.z*sl*.5/r));float l=max(dot(m,L),0.);
+  vec3 q=vec3(.80,.02,.13)*(.55+.62*l);q+=pow(max(dot(reflect(d,m),L),0.),20.)*.55;q=mix(q,vec3(1.,.84,.62),smoothstep(.022,.012,abs(r-1.02))*.9);
+  vec2 sh=p.xz+L.xz*.28;q*=1.-.55*smoothstep(.78,.30,length(sh));over(c,q,smoothstep(1.10,1.092,r));}
+ // Dampf
+ float st=smoothstep(3.5,6.,T);if(st>0.){float x=off,yy=o.y+d.y*ts;if(yy>.85&&yy<2.3){float wv=x+.10*sin(yy*4.-T*1.1);float a=n(vec3(wv*.55,yy*.28-T*.10,T*.02))*n(vec3(wv*.9+.4,yy*.5-T*.16,.5));a=smoothstep(.42,.85,a)*smoothstep(.55,.1,abs(wv))*smoothstep(.85,1.25,yy)*smoothstep(2.3,1.5,yy);float k=a*.30*st;c=vec4(c.rgb*(1.-k)+k,1.-(1.-c.a)*(1.-k));}}
+ return c;}
+void main(){
+ STOP=7.;if(M>4.5){A=.50;B=.07;H=1.10;}else if(M>3.5){A=.335;B=.05;H=1.74;}else if(M>2.5){A=-.7956;B=1.02;H=1.50;}else if(M>1.5){A=.46;B=.115;H=1.82;}else if(M>.5){A=.43;B=.13;H=1.62;STOP=5.;W=.86+.44*smoothstep(.55,5.2,T);}
+ vec2 u=(gl_FragCoord.xy-.5*S)/S.y;
+ float cy=cos(Y),sy=sin(Y);
+ float gA=M>5.5?1.08:M>2.5&&M<3.5?.42:A;vec3 o=M>5.5?vec3(0,4.75,6.05):M>2.5?vec3(0,2.15,6.7):M>1.5?vec3(0,2.75,6.6):vec3(0,1.42,6.4),ta=vec3(0,M>5.5?.62:M>2.5?.92:M>1.5?.90:.74,0),f=normalize(ta-o),r=vec3(1,0,0),v=cross(r,f);
+ vec3 d=normalize(f*2.85+r*u.x+v*u.y);
+ o.xz=mat2(cy,-sy,sy,cy)*o.xz;d.xz=mat2(cy,-sy,sy,cy)*d.xz;
+ bool h;vec4 c=M>5.5?leo(o,d,h):M>2.5?cock(o,d,h):M>1.5?cloud(o,d,h):M>.5?latte(o,d,h):trace(o,d,h);
+ if(d.y<0.&&c.a<.9){vec3 p=o+d*(-o.y/d.y);float l=length(p.xz);
+  if(l>gA-.03){
+   if(!h&&M<5.5){vec3 e=d;e.y=-e.y;bool k;vec4 m=M>2.5?cock(p+vec3(0,.001,0),e,k):M>1.5?cloud(p+vec3(0,.001,0),e,k):M>.5?latte(p+vec3(0,.001,0),e,k):trace(p+vec3(0,.001,0),e,k);float z=dot(p.xz,normalize(o.xz));m*=.34*smoothstep(3.4,.5,z);c+=(1.-c.a)*m;}
+   over(c,vec3(.13,.12,.10),.34*exp(-(l-gA)*7.));}
+ }
+ if(M>5.5){vec2 k=gl_FragCoord.xy/S;c*=smoothstep(0.,.05,k.y)*smoothstep(0.,.04,k.x)*smoothstep(1.,.96,k.x);}
+ O=c;
+}`;
+let da;
+function matcha3d(host,mode,label){
+ const cv=document.createElement('canvas');const gl=cv.getContext('webgl2',{alpha:true,premultipliedAlpha:true,antialias:false});if(!gl)return false;
+ const sh=(k,s)=>{const o=gl.createShader(k);gl.shaderSource(o,s);gl.compileShader(o);return o},P=gl.createProgram();
+ gl.attachShader(P,sh(gl.VERTEX_SHADER,`#version 300 es
+void main(){gl_Position=vec4(vec2[3](vec2(-1,-1),vec2(3,-1),vec2(-1,3))[gl_VertexID],0,1);}`));
+ gl.attachShader(P,sh(gl.FRAGMENT_SHADER,FS.replace('@M@',mode.toFixed(1))));gl.linkProgram(P);
+ if(!gl.getProgramParameter(P,gl.LINK_STATUS)){console.warn(gl.getProgramInfoLog(P));return false}
+ gl.useProgram(P);
+ // Kachelbares Zell-Rauschen: runde Bäusche
+ const Z=48,G=5;if(!da){const pt=Array.from({length:G**3*3},()=>R(.12,.88));da=new Uint8Array(Z**3);
+ for(let z=0,o=0;z<Z;z++)for(let y=0;y<Z;y++)for(let x=0;x<Z;x++,o++){
+  const X=x/Z*G,Yy=y/Z*G,Q=z/Z*G,a=X|0,b=Yy|0,c=Q|0;let m=9;
+  for(let k=-1;k<2;k++)for(let j=-1;j<2;j++)for(let i=-1;i<2;i++){const q=(((c+k+G)%G)*G*G+((b+j+G)%G)*G+(a+i+G)%G)*3,u=a+i+pt[q]-X,v=b+j+pt[q+1]-Yy,w=c+k+pt[q+2]-Q,l=u*u+v*v+w*w;if(l<m)m=l}
+  da[o]=255*Math.sqrt(Math.max(0,1-m*.95))}}
+ gl.bindTexture(gl.TEXTURE_3D,gl.createTexture());gl.pixelStorei(gl.UNPACK_ALIGNMENT,1);
+ gl.texImage3D(gl.TEXTURE_3D,0,gl.R8,Z,Z,Z,0,gl.RED,gl.UNSIGNED_BYTE,da);
+ for(const k of[gl.TEXTURE_MIN_FILTER,gl.TEXTURE_MAG_FILTER])gl.texParameteri(gl.TEXTURE_3D,k,gl.LINEAR);
+ const U=k=>gl.getUniformLocation(P,k),uS=U('S'),uT=U('T'),uY=U('Y');
+ let q=Math.min(devicePixelRatio||1,mode==0?1.7:2.2),T=0,yaw=0,last=0,vis=false,raf=0,slow=0,drag=null,free=0;
+ const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;if(calm)T=mode>1?12:6;
+ const draw=()=>{const w=Math.max(2,cv.clientWidth*q|0),h=Math.max(2,cv.clientHeight*q|0);if(cv.width!=w||cv.height!=h){cv.width=w;cv.height=h}
+  gl.viewport(0,0,w,h);gl.uniform2f(uS,w,h);gl.uniform1f(uT,T);gl.uniform1f(uY,yaw+(calm?0:mode>5?-1.0+Math.sin(T*.25)*.2:Math.sin(T*.25)*.25-(cv.getBoundingClientRect().left+cv.clientWidth/2-innerWidth/2)*.004));gl.drawArrays(gl.TRIANGLES,0,3)};
+ const loop=n=>{raf=0;if(!vis)return;const dt=last?(n-last)/1000:0;last=n;const X=b.ext&&!free?b.ext():null;if(X!=null)T+=(X-T)*(1-Math.exp(-Math.min(dt,.06)*9));else if(!calm)T+=Math.min(dt,.06);
+  // Zu langsam: Auflösung senken, damit es flüssig bleibt
+  if(dt>.028)slow++;else slow=Math.max(0,slow-1);if(slow>14&&q>.5){q=Math.max(.5,q*.82);slow=0}
+  draw();if(!calm)raf=requestAnimationFrame(loop)};
+ const b=document.createElement('button');b.type='button';b.className='m3d';b.setAttribute('aria-label',label+' in 3D, nochmal eingießen');b.append(cv);host.replaceChildren(b);
+ b.onpointerdown=e=>{drag={x:e.clientX,y:yaw,m:0}};
+ b.onpointermove=e=>{if(!drag)return;const x=e.clientX-drag.x;if(Math.abs(x)>6&&!drag.m){drag.m=1;b.setPointerCapture(e.pointerId)}yaw=drag.y-x*.012;if(calm)draw()};
+ b.onpointerup=b.onpointercancel=()=>{const m=drag&&drag.m;drag=null;b.dataset.m=m?1:''};
+ b.onclick=()=>{if(b.dataset.m){b.dataset.m='';return}if(!calm){T=0;free=1}};addEventListener('scroll',()=>{free=0},{passive:true});
+ new IntersectionObserver(l=>{vis=l[l.length-1].isIntersecting;last=0;if(vis&&!raf)raf=requestAnimationFrame(loop)},{threshold:.15}).observe(b);
+ b.m3={go:()=>{if(!calm)T=0},set:t=>{T=t;vis=false;q=1;draw()},cv};
+ return true}
+// Erst laden, wenn das Glas fast im Bild ist
+const lazy=(h,m,l)=>{const w=new IntersectionObserver(e=>{if(!e.some(x=>x.isIntersecting))return;w.disconnect();if(!matcha3d(h,m,l)&&m&&(m<3||m>5))(m>5?$('leo'):h.parentNode).hidden=true},{rootMargin:'500px 300px'});w.observe(h)};
+{const w=new IntersectionObserver(e=>{if(!e.some(x=>x.isIntersecting))return;w.disconnect();if(!matcha3d($('lc'),6,'Cappuccino mit Leo-Muster')){$('leo').hidden=true;return}if(!still)$('lc').firstChild.ext=()=>{const p=prog($('leo'));return p>.93?null:p/.93*9}},{rootMargin:'500px'});w.observe($('lc'));if(still)$('leo').classList.add('still')}
+lazy($('mc'),2,'Cloud Matcha');lazy($('ml'),1,'Matcha Latte');
+document.querySelectorAll('#shelf .g').forEach((h,i)=>lazy(h,i+3,C[i].n));
+const io=new IntersectionObserver(l=>l.forEach(e=>e.target.classList.toggle('on',e.isIntersecting)),{threshold:.35});
+document.querySelectorAll('.drink').forEach((b,i)=>{io.observe(b);b.onclick=()=>b.getAnimations({subtree:true}).forEach(a=>{a.currentTime=0;a.play()})});
+
+
+// Karussell mit Farbwechsel
+document.querySelectorAll('.car').forEach(s=>{const row=s.querySelector('.row'),f=[...row.children],col=s.dataset.c.split(','),b=s.querySelectorAll('.ar button');let a=-1;
+ const upd=()=>{const m=row.getBoundingClientRect(),x=m.left+m.width/2;let k=0,d=1e9;f.forEach((e,i)=>{const r=e.getBoundingClientRect(),q=Math.abs(r.left+r.width/2-x);if(q<d){d=q;k=i}});if(k==a)return;const first=a<0;a=k;f.forEach((e,i)=>e.classList.toggle('on',i==k));s.style.backgroundColor=col[k];b[0].disabled=k==0;b[1].disabled=k==f.length-1;const c=f[k].querySelector('.m3d');if(c&&!first)c.m3.go()};
+ const to=i=>{const e=f[Math.max(0,Math.min(f.length-1,i))];row.scrollTo({left:e.offsetLeft-(row.clientWidth-e.offsetWidth)/2,behavior:still?'auto':'smooth'})};
+ row.addEventListener('scroll',upd,{passive:true});addEventListener('resize',upd);b[0].onclick=()=>to(a-1);b[1].onclick=()=>to(a+1);
+ f.forEach((e,i)=>e.addEventListener('click',v=>{if(i!=a){v.preventDefault();v.stopPropagation();to(i)}},true));upd()});
+// Öffnungszeiten: 0 = Sonntag, Stunden als Zahl, 25 = 1 Uhr nachts
+const H={1:[[9,16]],2:[],3:[[9,16]],4:[[9,16],[18,23]],5:[[9,16],[18,25]],6:[[9,16],[18,25]],0:[[10,15]]};
+const D=['Sonntag','Montag','Dienstag','Mittwoch','Donnerstag','Freitag','Samstag'],f=h=>h%24+' Uhr';
+const v=new Date(new Date().toLocaleString('en-US',{timeZone:'Europe/Vienna'})),d=v.getDay(),h=v.getHours()+v.getMinutes()/60;
+$('hrs').innerHTML=[1,2,3,4,5,6,0].map(i=>`<tr class="${i==d?'now':''}"><th scope="row">${D[i]}</th><td>${H[i].map(([a,b])=>`${a} bis ${f(b)}`).join('<br>')||'zu'}</td></tr>`).join('');
+const cur=H[d].find(([a,b])=>h>=a&&h<b)||H[(d+6)%7].find(([a,b])=>h+24<b);
+let msg;if(cur)msg=`Gerade offen, bis ${f(cur[1])}.`;else for(let i=0;i<8&&!msg;i++){const n=H[(d+i)%7].find(([a])=>i||a>h);if(n)msg=`Gerade zu. Weiter geht’s ${i?i==1?'morgen':'am '+D[(d+i)%7]:'heute'} um ${f(n[0])}.`}
+$('open').textContent=msg;$('now').textContent=msg.replace(/Gerade zu\. Weiter geht’s (am )?/,'Zu bis ').replace(' um ',', ').replace(/\.$/,'');$('now').classList.toggle('is',!!cur);
+}</script></body></html>
